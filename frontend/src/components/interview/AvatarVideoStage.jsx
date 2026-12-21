@@ -101,12 +101,12 @@ export default function AvatarVideoStage({
     avatarSession?.livekit_url;
 
   const stateBadgeColors = {
-    idle: "bg-[#0D1016]/90 text-[#9CA3AF] border-white/15",
-    speaking: "bg-[#0D1016]/92 text-[#C8FF32] border-[#C8FF32]/55",
-    responding: "bg-[#0D1016]/92 text-[#C8FF32] border-[#C8FF32]/55",
-    listening: "bg-[#0D1016]/92 text-emerald-300 border-emerald-400/55",
-    thinking: "bg-[#0D1016]/92 text-[#9D8CFF] border-[#9D8CFF]/55",
-    processing: "bg-[#0D1016]/92 text-[#9D8CFF] border-[#9D8CFF]/55",
+    idle: "bg-[#1B1F25]/90 text-[#9CA3AF] border-white/15",
+    speaking: "bg-[#1B1F25]/92 text-[#F6A33B] border-[#F6A33B]/55",
+    responding: "bg-[#1B1F25]/92 text-[#F6A33B] border-[#F6A33B]/55",
+    listening: "bg-[#1B1F25]/92 text-emerald-300 border-emerald-400/55",
+    thinking: "bg-[#1B1F25]/92 text-[#9D8CFF] border-[#9D8CFF]/55",
+    processing: "bg-[#1B1F25]/92 text-[#9D8CFF] border-[#9D8CFF]/55",
     interrupted: "bg-amber-500/25 text-amber-300 border-amber-400/50",
     completed: "bg-emerald-500/25 text-emerald-300 border-emerald-400/50",
   };
@@ -125,7 +125,7 @@ export default function AvatarVideoStage({
     emotionBadgeColors[emotion] || stateBadgeColors[interviewState] || stateBadgeColors.idle;
 
   return (
-    <div className="relative w-full h-full min-h-[430px] rounded-3xl overflow-hidden border border-white/15 bg-[#0D1016]">
+    <div className="relative w-full h-full min-h-[430px] rounded-3xl overflow-hidden border border-white/15 bg-[#1B1F25]">
       {showTavus ? (
         <iframe
           src={avatarSession.conversation_url}
@@ -142,7 +142,7 @@ export default function AvatarVideoStage({
             className="w-full h-full object-cover"
           />
           {webrtcStatus !== "connected" && (
-            <div className="absolute inset-0 flex items-center justify-center bg-[#0D1016]/90 text-xs text-[#C8FF32]">
+            <div className="absolute inset-0 flex items-center justify-center bg-[#1B1F25]/90 text-xs text-[#F6A33B]">
               Connecting Photorealistic WebRTC Stream...
             </div>
           )}
@@ -159,7 +159,7 @@ export default function AvatarVideoStage({
 
       {/* Top Overlay: Interviewer Nameplate & Live State */}
       <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-        <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[#0D1016]/90 backdrop-blur-md border border-[#C8FF32]/30">
+        <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[#1B1F25]/90 backdrop-blur-md border border-[#F6A33B]/30">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
           <div>
             <p className="text-xs font-bold text-white leading-tight">
@@ -183,7 +183,7 @@ export default function AvatarVideoStage({
       {/* Bottom Transparency Banner when running local 3D Fallback or HeyGen LiveKit Token */}
       {!showTavus && !showDidVideo && (
         <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0D1016]/90 backdrop-blur-md border border-[#C8FF32]/25 text-[11px] text-zinc-200">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1B1F25]/90 backdrop-blur-md border border-[#F6A33B]/25 text-[11px] text-zinc-200">
             {webrtcError ? (
               <>
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-300" />
@@ -194,17 +194,17 @@ export default function AvatarVideoStage({
                 <Video className="w-3.5 h-3.5 text-emerald-300" />
                 <span>
                   HeyGen LiveAvatar LiveKit token ready (`{avatarSession.stream_id}`). Install{" "}
-                  <code className="text-[#C8FF32]">@heygen/liveavatar-web-sdk</code> for WebRTC video mounting.
+                  <code className="text-[#F6A33B]">@heygen/liveavatar-web-sdk</code> for WebRTC video mounting.
                 </span>
               </>
             ) : (
               <>
-                <Video className="w-3.5 h-3.5 text-[#C8FF32]" />
+                <Video className="w-3.5 h-3.5 text-[#F6A33B]" />
                 <span>
                   Demo Fallback Mode (Interactive Executive Rig — Not Photorealistic Video) · Configure{" "}
-                  <code className="text-[#C8FF32]">TAVUS_API_KEY</code>,{" "}
-                  <code className="text-[#C8FF32]">DID_API_KEY</code> or{" "}
-                  <code className="text-[#C8FF32]">HEYGEN_API_KEY</code> for Real-Time Human Video
+                  <code className="text-[#F6A33B]">TAVUS_API_KEY</code>,{" "}
+                  <code className="text-[#F6A33B]">DID_API_KEY</code> or{" "}
+                  <code className="text-[#F6A33B]">HEYGEN_API_KEY</code> for Real-Time Human Video
                 </span>
               </>
             )}

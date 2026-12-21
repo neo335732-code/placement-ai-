@@ -118,7 +118,7 @@ export default function LiveSimulationShowcase() {
     >
       <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
         <div>
-          <p className="text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#C8FF32] flex items-center gap-2">
+          <p className="text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#F6A33B] flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5" />
             INTERACTIVE PLATFORM SIMULATION PREVIEW
           </p>
@@ -136,7 +136,7 @@ export default function LiveSimulationShowcase() {
           onClick={() => setPlaying((p) => !p)}
           className="btn-secondary text-xs px-4 py-2"
         >
-          {playing ? <Pause className="w-3.5 h-3.5 text-[#C8FF32]" /> : <Play className="w-3.5 h-3.5 text-[#C8FF32]" />}
+          {playing ? <Pause className="w-3.5 h-3.5 text-[#F6A33B]" /> : <Play className="w-3.5 h-3.5 text-[#F6A33B]" />}
           {playing ? "Pause Simulation" : "Play Simulation"}
         </button>
       </div>
@@ -152,14 +152,14 @@ export default function LiveSimulationShowcase() {
               onClick={() => setStepIndex(idx)}
               className={`text-left p-4 rounded-2xl border transition-all relative overflow-hidden ${
                 isCur
-                  ? "bg-[#C8FF32] text-[#090B0E] border-[#C8FF32] shadow-glow"
-                  : "glass-card border-white/10 hover:border-[#C8FF32]/40"
+                  ? "bg-[#F6A33B] text-[#16191E] border-[#F6A33B] shadow-glow"
+                  : "glass-card border-white/10 hover:border-[#F6A33B]/40"
               }`}
             >
-              <p className={`text-[10px] font-mono font-bold uppercase tracking-wider ${isCur ? "text-[#090B0E]/80" : "text-[#C8FF32]"}`}>
+              <p className={`text-[10px] font-mono font-bold uppercase tracking-wider ${isCur ? "text-[#16191E]/80" : "text-[#F6A33B]"}`}>
                 Step 0{idx + 1}
               </p>
-              <p className={`text-sm font-bold mt-1 line-clamp-1 ${isCur ? "text-[#090B0E]" : "text-white"}`}>{st.title}</p>
+              <p className={`text-sm font-bold mt-1 line-clamp-1 ${isCur ? "text-[#16191E]" : "text-white"}`}>{st.title}</p>
               {isCur && playing && (
                 <motion.div
                   key={`bar-${stepIndex}`}
@@ -167,7 +167,7 @@ export default function LiveSimulationShowcase() {
                   animate={{ scaleX: 1 }}
                   transition={{ duration: 4.1, ease: "linear" }}
                   style={{ transformOrigin: "left" }}
-                  className="absolute bottom-0 left-0 right-0 h-1 bg-[#090B0E]"
+                  className="absolute bottom-0 left-0 right-0 h-1 bg-[#16191E]"
                 />
               )}
             </button>
@@ -176,15 +176,15 @@ export default function LiveSimulationShowcase() {
       </div>
 
       {/* Main Animated Simulation Console */}
-      <div className="glass-card rounded-3xl p-6 sm:p-8 border border-[#C8FF32]/25 relative overflow-hidden">
+      <div className="glass-card rounded-3xl p-6 sm:p-8 border border-[#F6A33B]/25 relative overflow-hidden">
         <div className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#9D8CFF]/15 blur-3xl pointer-events-none" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left: Simulated Live Conversation + Animated Voice Wave */}
           <div className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1 rounded-full bg-[#C8FF32]/15 text-[#C8FF32] border border-[#C8FF32]/30">
-                <span className="w-2 h-2 rounded-full bg-[#C8FF32] animate-ping" />
+              <span className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1 rounded-full bg-[#F6A33B]/15 text-[#F6A33B] border border-[#F6A33B]/30">
+                <span className="w-2 h-2 rounded-full bg-[#F6A33B] animate-ping" />
                 {active.badge}
               </span>
               <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#9D8CFF]/20 text-[#C4B5FD] border border-[#9D8CFF]/35">
@@ -201,8 +201,8 @@ export default function LiveSimulationShowcase() {
                 transition={{ duration: 0.32 }}
                 className="space-y-4"
               >
-                <div className="rounded-2xl bg-[#0D1016] text-white border border-[#C8FF32]/30 p-5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#C8FF32] mb-2">
+                <div className="rounded-2xl bg-[#1B1F25] text-white border border-[#F6A33B]/30 p-5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#F6A33B] mb-2">
                     <Brain className="w-4 h-4" />
                     AI INTERVIEWER ENGINE
                   </div>
@@ -214,7 +214,7 @@ export default function LiveSimulationShowcase() {
                 <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-5">
                   <div className="flex items-center justify-between mb-2">
                     <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#9D8CFF]">
-                      <Mic className="w-4 h-4 text-[#C8FF32]" />
+                      <Mic className="w-4 h-4 text-[#F6A33B]" />
                       CANDIDATE LIVE STREAM
                     </span>
                     <div className="flex items-end gap-0.5 h-5">
@@ -223,7 +223,7 @@ export default function LiveSimulationShowcase() {
                         return (
                           <span
                             key={i}
-                            className={`w-1 rounded-full transition-all duration-100 ${i % 2 === 0 ? "bg-[#C8FF32]" : "bg-[#9D8CFF]"}`}
+                            className={`w-1 rounded-full transition-all duration-100 ${i % 2 === 0 ? "bg-[#F6A33B]" : "bg-[#9D8CFF]"}`}
                             style={{ height: `${h}px` }}
                           />
                         );
@@ -237,7 +237,7 @@ export default function LiveSimulationShowcase() {
                   {active.concepts.map((c) => (
                     <span
                       key={c}
-                      className="inline-flex items-center gap-1 text-xs px-3 py-1 rounded-full bg-[#C8FF32]/15 text-[#C8FF32] border border-[#C8FF32]/35"
+                      className="inline-flex items-center gap-1 text-xs px-3 py-1 rounded-full bg-[#F6A33B]/15 text-[#F6A33B] border border-[#F6A33B]/35"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {c}
@@ -257,15 +257,15 @@ export default function LiveSimulationShowcase() {
           </div>
 
           {/* Right: Animated 5-Axis Rubric Meter */}
-          <div className="lg:col-span-5 rounded-2xl p-6 space-y-4 bg-[#0D1016]/90 border border-white/10">
+          <div className="lg:col-span-5 rounded-2xl p-6 space-y-4 bg-[#1B1F25]/90 border border-white/10">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-[#C8FF32]" />
+                <Cpu className="w-4 h-4 text-[#F6A33B]" />
                 <span className="text-xs font-bold uppercase tracking-wider text-white">
                   5-Axis Evaluation Engine
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C8FF32]">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#F6A33B]">
                 <TrendingUp className="w-3.5 h-3.5" />
                 Live Telemetry
               </span>
@@ -287,8 +287,8 @@ export default function LiveSimulationShowcase() {
                       style={{
                         background:
                           i % 2 === 0
-                            ? "linear-gradient(90deg, #C8FF32, #A3E635)"
-                            : "linear-gradient(90deg, #9D8CFF, #C8FF32)",
+                            ? "linear-gradient(90deg, #F6A33B, #FBBF5B)"
+                            : "linear-gradient(90deg, #9D8CFF, #F6A33B)",
                       }}
                     />
                   </div>

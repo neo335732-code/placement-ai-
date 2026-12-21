@@ -89,7 +89,7 @@ export default function InterviewReportPage() {
     return (
       <DashboardLayout title="Performance Analytics" subtitle="No completed reports yet">
         <div className="glass-card rounded-3xl p-10 text-center space-y-4">
-          <Award className="w-12 h-12 text-[#C8FF32] mx-auto" />
+          <Award className="w-12 h-12 text-[#F6A33B] mx-auto" />
           <h2 className="text-xl font-bold text-white">Complete Your First AI Interview</h2>
           <p className="text-sm text-[#9CA3AF] max-w-md mx-auto">
             Once you finish an interview session, your weighted 5-axis rubric scores, radar graphs,
@@ -129,23 +129,23 @@ export default function InterviewReportPage() {
       <PageReveal className="space-y-6">
         {detail.is_demo && (
           <div className="rounded-2xl border border-amber-600/35 bg-amber-500/15 px-5 py-3.5 text-xs text-amber-200">
-            <strong>DEMO SIMULATION REPORT:</strong> This report summarizes your local Demo Mode interview flow. Connect a live LLM key (<code className="text-[#C8FF32]">GEMINI_API_KEY</code> or <code className="text-[#C8FF32]">OPENAI_API_KEY</code>) for real LLM evaluation and server-generated PDF export.
+            <strong>DEMO SIMULATION REPORT:</strong> This report summarizes your local Demo Mode interview flow. Connect a live LLM key (<code className="text-[#F6A33B]">GEMINI_API_KEY</code> or <code className="text-[#F6A33B]">OPENAI_API_KEY</code>) for real LLM evaluation and server-generated PDF export.
           </div>
         )}
         <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-3 text-xs text-[#9CA3AF]">
           <strong className="text-white">Rubric Transparency:</strong> Scores use an initial configurable rubric (35% Technical Accuracy, 25% Relevance, 20% Completeness, 10% Clarity, 10% Problem-Solving) intended as structured AI coaching feedback rather than a standardized psychometric test, and are distinct from objective coding test-case results.
         </div>
         {/* Selector & PDF Export Bar */}
-        <div className="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-[#C8FF32]/25">
+        <div className="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-[#F6A33B]/25">
           <div className="flex flex-wrap items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D8FF4E] via-[#C8FF32] to-[#9D8CFF] border border-[#090B0E] flex flex-col items-center justify-center shadow-glow">
-              <span className="text-xl font-extrabold text-[#090B0E]">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FBBF5B] via-[#F6A33B] to-[#9D8CFF] border border-[#16191E] flex flex-col items-center justify-center shadow-glow">
+              <span className="text-xl font-extrabold text-[#16191E]">
                 {Math.round(report.overall_score)}
               </span>
-              <span className="text-[10px] font-bold text-[#090B0E]/80">/ 100</span>
+              <span className="text-[10px] font-bold text-[#16191E]/80">/ 100</span>
             </div>
             <div>
-              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#C8FF32] text-[#090B0E] font-bold border border-[#C8FF32]/30">
+              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#F6A33B] text-[#16191E] font-bold border border-[#F6A33B]/30">
                 {report.readiness_verdict}
               </span>
               <p className="text-sm text-[#9CA3AF] mt-1.5 max-w-2xl">{report.executive_summary}</p>
@@ -200,15 +200,15 @@ export default function InterviewReportPage() {
                   <Radar
                     name="Score"
                     dataKey="score"
-                    stroke="#C8FF32"
-                    fill="#C8FF32"
+                    stroke="#F6A33B"
+                    fill="#F6A33B"
                     fillOpacity={0.35}
                   />
                   <Tooltip
                     contentStyle={{
-                      background: "#11141A",
+                      background: "#1E2229",
                       color: "#FFFFFF",
-                      border: "1px solid rgba(200,255,50,0.45)",
+                      border: "1px solid rgba(246, 163, 59,0.45)",
                       borderRadius: "12px",
                     }}
                   />
@@ -227,9 +227,9 @@ export default function InterviewReportPage() {
                   <YAxis domain={[0, 100]} stroke="#9CA3AF" fontSize={12} />
                   <Tooltip
                     contentStyle={{
-                      background: "#11141A",
+                      background: "#1E2229",
                       color: "#FFFFFF",
-                      border: "1px solid rgba(200,255,50,0.45)",
+                      border: "1px solid rgba(246, 163, 59,0.45)",
                       borderRadius: "12px",
                     }}
                   />
@@ -241,11 +241,11 @@ export default function InterviewReportPage() {
         </div>
 
         {/* Visual Body Language & Camera Presence Analysis */}
-        <div className="glass-card rounded-2xl p-6 border border-[#C8FF32]/25 space-y-4">
+        <div className="glass-card rounded-2xl p-6 border border-[#F6A33B]/25 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Camera className="w-4 h-4 text-[#C8FF32]" />
+                <Camera className="w-4 h-4 text-[#F6A33B]" />
                 Visual Body Language &amp; Video Presence Analysis
               </h3>
               <p className="text-xs text-[#9CA3AF] mt-0.5">
@@ -254,7 +254,7 @@ export default function InterviewReportPage() {
               </p>
             </div>
             {visualMetrics.camera_enabled && (visualMetrics.samples_analyzed || 0) > 0 && (
-              <div className="px-3.5 py-1.5 rounded-full bg-[#C8FF32]/15 border border-[#C8FF32]/35 text-xs font-bold text-[#C8FF32]">
+              <div className="px-3.5 py-1.5 rounded-full bg-[#F6A33B]/15 border border-[#F6A33B]/35 text-xs font-bold text-[#F6A33B]">
                 Visual Score: {Math.round(visualMetrics.overall_visual_score || 0)}/100 ({visualMetrics.samples_analyzed} frames)
               </div>
             )}
@@ -275,7 +275,7 @@ export default function InterviewReportPage() {
                     <p className="text-lg font-bold text-white mt-0.5">{Math.round(val || 0)}%</p>
                     <div className="h-1.5 rounded-full bg-white/[0.08] mt-2 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#C8FF32] to-[#9D8CFF]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#F6A33B] to-[#9D8CFF]"
                         style={{ width: `${Math.min(100, Math.round(val || 0))}%` }}
                       />
                     </div>
@@ -310,7 +310,7 @@ export default function InterviewReportPage() {
             ["Strengths", report.strengths, "text-emerald-300", CheckCircle2],
             ["Weaknesses", report.weaknesses, "text-rose-300", AlertTriangle],
             ["Skill Gaps", report.skill_gaps, "text-amber-300", Sparkles],
-            ["Next Learning Steps", report.learning_recommendations, "text-[#C8FF32]", Award],
+            ["Next Learning Steps", report.learning_recommendations, "text-[#F6A33B]", Award],
           ].map(([title, items, color, Icon]) => (
             <div key={title} className="glass-card rounded-2xl p-5 space-y-2.5">
               <h4 className={`text-sm font-bold flex items-center gap-2 ${color}`}>
@@ -334,7 +334,7 @@ export default function InterviewReportPage() {
           {(turns || []).map((t) => (
             <div key={t.id} className="glass-card rounded-2xl p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#C8FF32] text-[#090B0E] font-bold">
+                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#F6A33B] text-[#16191E] font-bold">
                   Q{t.turn_number} · {t.question_type} · {t.difficulty_level}
                 </span>
                 <span className="text-base font-bold text-white">
@@ -366,13 +366,13 @@ export default function InterviewReportPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#C8FF32]/10 border border-[#C8FF32]/25 p-4 space-y-2 text-xs sm:text-sm">
-                <p className="font-semibold text-[#C8FF32]">Improved Model Answer</p>
+              <div className="rounded-xl bg-[#F6A33B]/10 border border-[#F6A33B]/25 p-4 space-y-2 text-xs sm:text-sm">
+                <p className="font-semibold text-[#F6A33B]">Improved Model Answer</p>
                 <p className="text-white leading-relaxed">{t.improved_sample_answer}</p>
                 <p className="text-[#9CA3AF] pt-1">
                   <strong className="text-white">Coach Note:</strong> {t.explanation}{" "}
                   {t.suggested_next_topic && (
-                    <span className="text-[#C8FF32]">· Next topic: {t.suggested_next_topic}</span>
+                    <span className="text-[#F6A33B]">· Next topic: {t.suggested_next_topic}</span>
                   )}
                 </p>
               </div>

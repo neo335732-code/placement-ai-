@@ -155,10 +155,10 @@ export default function InterviewConfigPage() {
       subtitle="Select your human AI interviewer, personality style, resume grounding, and voice settings"
     >
       <PageReveal>
-        <form onSubmit={handleLaunch} className="glass-card rounded-3xl p-6 sm:p-8 max-w-5xl mx-auto space-y-6 border border-[#C8FF32]/25">
+        <form onSubmit={handleLaunch} className="glass-card rounded-3xl p-6 sm:p-8 max-w-5xl mx-auto space-y-6 border border-[#F6A33B]/25">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-2xl bg-[#C8FF32]/15 border border-[#C8FF32]/30 text-[#C8FF32]">
+              <div className="p-3 rounded-2xl bg-[#F6A33B]/15 border border-[#F6A33B]/30 text-[#F6A33B]">
                 <Sliders className="w-6 h-6" />
               </div>
               <div>
@@ -169,7 +169,7 @@ export default function InterviewConfigPage() {
               </div>
             </div>
             <div className="text-xs px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[#9CA3AF] inline-flex items-center gap-2">
-              <Video className="w-3.5 h-3.5 text-[#C8FF32]" />
+              <Video className="w-3.5 h-3.5 text-[#F6A33B]" />
               {avatarMeta?.photorealistic_configured
                 ? `Photorealistic WebRTC (${avatarMeta.active_provider})`
                 : "3D Articulated Human Fallback Active"}
@@ -182,7 +182,7 @@ export default function InterviewConfigPage() {
               <button
                 type="button"
                 onClick={launchSimulationDemo}
-                className="btn-secondary text-xs px-3.5 py-2 border-[#C8FF32]/35 text-[#C8FF32]"
+                className="btn-secondary text-xs px-3.5 py-2 border-[#F6A33B]/35 text-[#F6A33B]"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 Enter Interactive Human Simulation Preview
@@ -193,7 +193,7 @@ export default function InterviewConfigPage() {
           {/* 4 Human Interviewer Profile Cards */}
           <div className="space-y-2.5">
             <label className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF] flex items-center gap-1.5">
-              <UserCheck className="w-3.5 h-3.5 text-[#C8FF32]" />
+              <UserCheck className="w-3.5 h-3.5 text-[#F6A33B]" />
               Select Human AI Interviewer
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -212,18 +212,18 @@ export default function InterviewConfigPage() {
                     }
                     className={`text-left rounded-2xl p-4 border transition-all ${
                       active
-                        ? "bg-gradient-to-br from-[#C8FF32]/18 to-[#9D8CFF]/15 border-[#C8FF32] shadow-glow"
+                        ? "bg-gradient-to-br from-[#F6A33B]/18 to-[#9D8CFF]/15 border-[#F6A33B] shadow-glow"
                         : "bg-white/[0.04] border-white/10 hover:border-white/15"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-white/[0.08] text-[#C8FF32]">
+                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-white/[0.08] text-[#F6A33B]">
                         {prof.specialty}
                       </span>
-                      {active && <Check className="w-4 h-4 text-[#C8FF32]" />}
+                      {active && <Check className="w-4 h-4 text-[#F6A33B]" />}
                     </div>
                     <p className="text-sm font-bold text-white">{prof.name}</p>
-                    <p className="text-[11px] text-[#C8FF32]">{prof.role}</p>
+                    <p className="text-[11px] text-[#F6A33B]">{prof.role}</p>
                     <p className="text-[11px] text-[#9CA3AF] mt-2 leading-relaxed">{prof.tagline}</p>
                   </button>
                 );
@@ -246,7 +246,7 @@ export default function InterviewConfigPage() {
                     onClick={() => setForm({ ...form, interviewer_personality: pers.id })}
                     className={`text-left rounded-xl p-3.5 border transition-all ${
                       active
-                        ? "bg-[#C8FF32] border-[#C8FF32] text-[#090B0E] font-bold"
+                        ? "bg-[#F6A33B] border-[#F6A33B] text-[#16191E] font-bold"
                         : "bg-white/[0.04] border-white/10 text-[#9CA3AF] hover:text-white"
                     }`}
                   >
@@ -393,7 +393,7 @@ export default function InterviewConfigPage() {
                 max={12}
                 value={form.total_questions}
                 onChange={(e) => setForm({ ...form, total_questions: Number(e.target.value) })}
-                className="w-full accent-[#C8FF32] mt-2"
+                className="w-full accent-[#F6A33B] mt-2"
               />
             </div>
           </div>
@@ -433,14 +433,14 @@ export default function InterviewConfigPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10">
             <div className="flex items-center gap-2 text-xs text-[#9CA3AF]">
-              <Mic className="w-4 h-4 text-[#C8FF32]" />
+              <Mic className="w-4 h-4 text-[#F6A33B]" />
               <span>Hands-free VAD, barge-in interruption, & synchronized avatar expressions included.</span>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={launchSimulationDemo}
-                className="btn-secondary px-5 py-3 border-[#C8FF32]/30 text-[#C8FF32]"
+                className="btn-secondary px-5 py-3 border-[#F6A33B]/30 text-[#F6A33B]"
               >
                 <Sparkles className="w-4 h-4" />
                 Launch Interactive Simulation

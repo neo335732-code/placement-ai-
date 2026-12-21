@@ -61,11 +61,11 @@ export default function StudentDashboardPage() {
     >
       <PageReveal className="space-y-6">
         {/* Hero Welcome Card */}
-        <div className="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-[#C8FF32]/25">
-          <div className="absolute right-0 top-0 w-72 h-72 bg-gradient-to-br from-[#C8FF32]/15 to-[#9D8CFF]/15 blur-3xl pointer-events-none" />
+        <div className="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-[#F6A33B]/25">
+          <div className="absolute right-0 top-0 w-72 h-72 bg-gradient-to-br from-[#F6A33B]/15 to-[#9D8CFF]/15 blur-3xl pointer-events-none" />
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#C8FF32] text-[#090B0E] font-bold border border-[#C8FF32]/25">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-[#F6A33B] text-[#16191E] font-bold border border-[#F6A33B]/25">
                 <Sparkles className="w-3.5 h-3.5" />
                 PERSONAL AI PLACEMENT READINESS
               </span>
@@ -82,7 +82,7 @@ export default function StudentDashboardPage() {
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link to="/resume" className="btn-secondary">
-                <FileText className="w-4 h-4 text-[#C8FF32]" />
+                <FileText className="w-4 h-4 text-[#F6A33B]" />
                 Analyse Resume
               </Link>
               <Link to="/interview/setup" className="btn-primary">
@@ -94,9 +94,9 @@ export default function StudentDashboardPage() {
         </div>
 
         {/* Second Round Judge Demo Guided Flow */}
-        <div className="glass-card rounded-2xl p-4 sm:p-5 border border-[#C8FF32]/30 flex flex-wrap items-center justify-between gap-3">
+        <div className="glass-card rounded-2xl p-4 sm:p-5 border border-[#F6A33B]/30 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#C8FF32]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#F6A33B]">
               Second Round Judge Demonstration Flow
             </p>
             <p className="text-xs text-[#9CA3AF]">
@@ -175,7 +175,7 @@ export default function StudentDashboardPage() {
                   Overall vs Technical & Communication trend across sessions
                 </p>
               </div>
-              <Link to="/performance" className="text-xs text-[#C8FF32] hover:underline">
+              <Link to="/performance" className="text-xs text-[#F6A33B] hover:underline">
                 Full Analytics →
               </Link>
             </div>
@@ -190,8 +190,8 @@ export default function StudentDashboardPage() {
                   <AreaChart data={data.weekly_progress}>
                     <defs>
                       <linearGradient id="gradOverall" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#C8FF32" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#C8FF32" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#F6A33B" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#F6A33B" stopOpacity={0} />
                       </linearGradient>
                       <linearGradient id="gradTech" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#9D8CFF" stopOpacity={0.45} />
@@ -203,9 +203,9 @@ export default function StudentDashboardPage() {
                     <YAxis domain={[0, 100]} stroke="#9CA3AF" fontSize={11} />
                     <Tooltip
                       contentStyle={{
-                        background: "#11141A",
+                        background: "#1E2229",
                         color: "#FFFFFF",
-                        border: "1px solid rgba(200,255,50,0.45)",
+                        border: "1px solid rgba(246, 163, 59,0.45)",
                         borderRadius: "12px",
                         fontSize: "12px",
                       }}
@@ -214,7 +214,7 @@ export default function StudentDashboardPage() {
                       type="monotone"
                       dataKey="overall"
                       name="Overall"
-                      stroke="#C8FF32"
+                      stroke="#F6A33B"
                       strokeWidth={2.5}
                       fill="url(#gradOverall)"
                     />
@@ -250,7 +250,7 @@ export default function StudentDashboardPage() {
                   Recurring gaps flagged by your AI evaluation reports
                 </p>
               </div>
-              <Link to="/improvement-plan" className="text-xs text-[#C8FF32] hover:underline">
+              <Link to="/improvement-plan" className="text-xs text-[#F6A33B] hover:underline">
                 Open Plan →
               </Link>
             </div>
@@ -264,9 +264,9 @@ export default function StudentDashboardPage() {
                     <YAxis dataKey="skill" type="category" width={115} stroke="#9CA3AF" fontSize={11} />
                     <Tooltip
                       contentStyle={{
-                        background: "#11141A",
+                        background: "#1E2229",
                         color: "#FFFFFF",
-                        border: "1px solid rgba(200,255,50,0.45)",
+                        border: "1px solid rgba(246, 163, 59,0.45)",
                         borderRadius: "12px",
                         fontSize: "12px",
                       }}
@@ -277,7 +277,7 @@ export default function StudentDashboardPage() {
               </div>
             ) : (
               <div className="h-64 flex flex-col items-center justify-center text-center border border-dashed border-white/10 rounded-xl p-6">
-                <Target className="w-8 h-8 text-[#C8FF32] mb-2" />
+                <Target className="w-8 h-8 text-[#F6A33B] mb-2" />
                 <p className="text-sm text-white font-medium">No skill gaps recorded yet</p>
                 <p className="text-xs text-[#9CA3AF] mt-1">
                   After an interview finishes, your top focus areas appear here automatically.
@@ -292,7 +292,7 @@ export default function StudentDashboardPage() {
           <div className="lg:col-span-6 glass-card rounded-2xl p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-bold text-white">Recent Interviews</h3>
-              <Link to="/history" className="text-xs text-[#C8FF32] hover:underline">
+              <Link to="/history" className="text-xs text-[#F6A33B] hover:underline">
                 View All
               </Link>
             </div>
@@ -307,7 +307,7 @@ export default function StudentDashboardPage() {
                       <p className="text-sm font-semibold text-white">{s.role_title}</p>
                       <p className="text-xs text-[#9CA3AF]">
                         {s.company_name || "General"} · {s.interview_category} ·{" "}
-                        <span className="capitalize text-[#C8FF32]">{s.status}</span>
+                        <span className="capitalize text-[#F6A33B]">{s.status}</span>
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
@@ -335,7 +335,7 @@ export default function StudentDashboardPage() {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-base font-bold text-white">Recommended Practice</h3>
-                <Link to="/improvement-plan" className="text-xs text-[#C8FF32] hover:underline">
+                <Link to="/improvement-plan" className="text-xs text-[#F6A33B] hover:underline">
                   7-Day Plan
                 </Link>
               </div>
@@ -354,7 +354,7 @@ export default function StudentDashboardPage() {
                         />
                         <span className="text-xs sm:text-sm text-white truncate">{task.title}</span>
                       </div>
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#C8FF32] text-[#090B0E] font-bold shrink-0">
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F6A33B] text-[#16191E] font-bold shrink-0">
                         {task.skill_tag}
                       </span>
                     </div>

@@ -39,7 +39,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090B0E] flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-[#16191E] flex items-center justify-center p-4 relative overflow-hidden">
       <div className="fixed inset-0 cyber-grid opacity-70 pointer-events-none" />
       <div className="fixed -bottom-40 right-1/4 w-96 h-96 bg-[#9D8CFF]/14 rounded-full blur-[130px]" />
 
@@ -181,7 +181,7 @@ export default function RegisterPage() {
 
         <p className="mt-6 text-center text-xs text-[#9CA3AF]">
           Already registered?{" "}
-          <Link to="/login" className="text-[#C8FF32] font-semibold hover:underline">
+          <Link to="/login" className="text-[#F6A33B] font-semibold hover:underline">
             Sign in here
           </Link>
         </p>

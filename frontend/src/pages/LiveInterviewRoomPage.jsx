@@ -644,24 +644,24 @@ export default function LiveInterviewRoomPage() {
   const progressPct = Math.min(100, Math.round((currentQNum / totalQ) * 100));
 
   return (
-    <div className="min-h-screen bg-[#090B0E] text-white flex flex-col overflow-x-hidden">
+    <div className="min-h-screen bg-[#16191E] text-white flex flex-col overflow-x-hidden">
       {/* TOP BAR (Section 8) */}
-      <header className="min-h-16 px-4 sm:px-6 py-2 border-b border-white/[0.08] bg-[#0D1016]/95 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <header className="min-h-16 px-4 sm:px-6 py-2 border-b border-white/[0.08] bg-[#1B1F25]/95 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-4 min-w-0">
           <Link to="/dashboard">
             <BrandLogo compact />
           </Link>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-extrabold text-[#C8FF32] truncate">
+              <span className="text-sm font-extrabold text-[#F6A33B] truncate">
                 {isSimulationMode
                   ? simConfig.role_title || "Full Stack Developer"
                   : session?.role_title || "Live AI Interview"}
               </span>
-              <span className="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#C8FF32] text-[#090B0E]">
+              <span className="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#F6A33B] text-[#16191E]">
                 {isSimulationMode ? simConfig.interview_category || "mixed" : session?.interview_category || "mixed"}
               </span>
-              <span className="hidden sm:inline-block text-[11px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-white/[0.06] text-[#C8FF32] border border-[#C8FF32]/30">
+              <span className="hidden sm:inline-block text-[11px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-white/[0.06] text-[#F6A33B] border border-[#F6A33B]/30">
                 {personalityId} mode
               </span>
             </div>
@@ -674,10 +674,10 @@ export default function LiveInterviewRoomPage() {
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-[#C8FF32]/30 text-xs">
+          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-[#F6A33B]/30 text-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-[#9CA3AF]">Connection:</span>
-            <span className="text-[#C8FF32] font-bold">
+            <span className="text-[#F6A33B] font-bold">
               {avatarSession?.mode === "webrtc_photorealistic" ? "WebRTC HD" : "Studio Active"}
             </span>
           </div>
@@ -702,9 +702,9 @@ export default function LiveInterviewRoomPage() {
         {/* LEFT / MAIN AREA (65% -> 8 cols): Photorealistic / 3D Human Interviewer */}
         <div className="lg:col-span-8 flex flex-col gap-4 min-w-0">
           {(!isMicOn || speechBlocked || !audioUnlocked) && !simDone && (
-            <div className="rounded-2xl border-2 border-[#090B0E] bg-[#C8FF32] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-glow">
-              <div className="flex items-center gap-2.5 text-xs font-bold text-[#090B0E]">
-                <Mic className="w-4 h-4 text-[#090B0E] shrink-0" />
+            <div className="rounded-2xl border-2 border-[#16191E] bg-[#F6A33B] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-glow">
+              <div className="flex items-center gap-2.5 text-xs font-bold text-[#16191E]">
+                <Mic className="w-4 h-4 text-[#16191E] shrink-0" />
                 <span>
                   {speechBlocked
                     ? "Browser paused audio autoplay. Click to unlock interviewer voice & start hands-free conversation:"
@@ -714,7 +714,7 @@ export default function LiveInterviewRoomPage() {
               <button
                 type="button"
                 onClick={joinVoiceCall}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#090B0E] text-[#C8FF32] hover:brightness-110 font-bold text-xs px-4 py-2 shrink-0 transition-all"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#16191E] text-[#F6A33B] hover:brightness-110 font-bold text-xs px-4 py-2 shrink-0 transition-all"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 Start Live Voice Call
@@ -745,7 +745,7 @@ export default function LiveInterviewRoomPage() {
             />
 
             {/* Floating Student Video Window (Section 9) */}
-            <div className="absolute bottom-14 right-3 sm:right-4 w-36 sm:w-52 rounded-2xl overflow-hidden border border-white/15 bg-[#0D1016]/95 backdrop-blur-xl shadow-2xl">
+            <div className="absolute bottom-14 right-3 sm:right-4 w-36 sm:w-52 rounded-2xl overflow-hidden border border-white/15 bg-[#1B1F25]/95 backdrop-blur-xl shadow-2xl">
               {cameraOn ? (
                 <video
                   ref={videoRef}
@@ -756,7 +756,7 @@ export default function LiveInterviewRoomPage() {
                 />
               ) : (
                 <div className="w-full h-28 flex flex-col items-center justify-center bg-gradient-to-br from-[#18181B] to-[#27272A]">
-                  <div className="w-11 h-11 rounded-full bg-[#C8FF32]/25 border border-[#C8FF32]/40 flex items-center justify-center font-bold text-white">
+                  <div className="w-11 h-11 rounded-full bg-[#F6A33B]/25 border border-[#F6A33B]/40 flex items-center justify-center font-bold text-white">
                     {(user?.full_name || "S")[0]}
                   </div>
                   <p className="text-[10px] text-zinc-300 mt-1.5">Camera Off (Audio/Text)</p>
@@ -782,7 +782,7 @@ export default function LiveInterviewRoomPage() {
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                   isMicOn
                     ? "bg-emerald-600 text-white border border-emerald-700 shadow-sm"
-                    : "bg-[#C8FF32] text-[#090B0E] border border-[#090B0E] font-bold hover:brightness-105"
+                    : "bg-[#F6A33B] text-[#16191E] border border-[#16191E] font-bold hover:brightness-105"
                 }`}
               >
                 {isMicOn ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
@@ -793,7 +793,7 @@ export default function LiveInterviewRoomPage() {
                 type="button"
                 onClick={toggleCamera}
                 className={`btn-secondary text-xs px-3.5 py-2.5 ${
-                  cameraOn ? "border-[#C8FF32]/40 text-[#C8FF32]" : ""
+                  cameraOn ? "border-[#F6A33B]/40 text-[#F6A33B]" : ""
                 }`}
               >
                 {cameraOn ? <Camera className="w-4 h-4" /> : <CameraOff className="w-4 h-4" />}
@@ -810,7 +810,7 @@ export default function LiveInterviewRoomPage() {
                   className="btn-secondary text-xs px-3.5 py-2.5"
                 >
                   {ttsEnabled ? (
-                    <Volume2 className="w-4 h-4 text-[#C8FF32]" />
+                    <Volume2 className="w-4 h-4 text-[#F6A33B]" />
                   ) : (
                     <VolumeX className="w-4 h-4 text-[#9CA3AF]" />
                   )}
@@ -835,7 +835,7 @@ export default function LiveInterviewRoomPage() {
                 className="btn-secondary text-xs px-3.5 py-2.5"
                 title="Optional Evaluation Drawer"
               >
-                <BarChart2 className="w-4 h-4 text-[#C8FF32]" />
+                <BarChart2 className="w-4 h-4 text-[#F6A33B]" />
                 <span className="hidden sm:inline">Notes ({evaluations.length})</span>
               </button>
             </div>
@@ -856,17 +856,17 @@ export default function LiveInterviewRoomPage() {
           {/* Progress + Timer + Answer Status */}
           <div className="glass-card rounded-2xl p-4 space-y-3 border border-white/10">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#C8FF32]">
+              <span className="font-semibold text-[#F6A33B]">
                 Turn {currentQNum} / {totalQ}
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[#9CA3AF]">
-                <Clock className="w-3.5 h-3.5 text-[#C8FF32]" />
+                <Clock className="w-3.5 h-3.5 text-[#F6A33B]" />
                 {formatTime(elapsed)} / {String(isSimulationMode ? simConfig.target_duration_minutes || 15 : session?.target_duration_minutes || 15).padStart(2, "0")}:00
               </span>
             </div>
             <div className="h-2 rounded-full bg-white/[0.08] overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#C8FF32] via-[#A9EA1A] to-[#9D8CFF] transition-all duration-500"
+                className="h-full bg-gradient-to-r from-[#F6A33B] via-[#EC8A22] to-[#9D8CFF] transition-all duration-500"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -884,7 +884,7 @@ export default function LiveInterviewRoomPage() {
                 </strong>
               </span>
               {silenceProgress > 0.05 && (
-                <span className="text-[#C8FF32] font-mono">
+                <span className="text-[#F6A33B] font-mono">
                   Auto-send {Math.round((1 - silenceProgress) * 1.9 * 10) / 10}s
                 </span>
               )}
@@ -894,7 +894,7 @@ export default function LiveInterviewRoomPage() {
           {/* Live Camera Body Language & Presence Telemetry */}
           <div className="glass-card rounded-2xl p-3.5 border border-white/10 space-y-2">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="font-semibold uppercase tracking-wider text-[#C8FF32] flex items-center gap-1.5">
+              <span className="font-semibold uppercase tracking-wider text-[#F6A33B] flex items-center gap-1.5">
                 <Camera className="w-3.5 h-3.5" />
                 Body Language & Camera CV
               </span>
@@ -919,7 +919,7 @@ export default function LiveInterviewRoomPage() {
                   </div>
                   <div className="rounded-lg bg-white/[0.04] px-2.5 py-1.5">
                     <span className="text-[#9CA3AF] block text-[10px]">Eye-Line Alignment</span>
-                    <strong className="text-[#C8FF32]">{visualMetrics.eyeAlignment}%</strong>
+                    <strong className="text-[#F6A33B]">{visualMetrics.eyeAlignment}%</strong>
                   </div>
                   <div className="rounded-lg bg-white/[0.04] px-2.5 py-1.5">
                     <span className="text-[#9CA3AF] block text-[10px]">Lighting Clarity</span>
@@ -942,15 +942,15 @@ export default function LiveInterviewRoomPage() {
           {/* Current Question Card */}
           <div className="glass-card rounded-2xl p-4 border border-[#9D8CFF]/35 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C8FF32] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#C8FF32]" />
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#F6A33B] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#F6A33B]" />
                 Current Question
               </span>
               {latestInterviewerMsg && ttsSupported && (
                 <button
                   type="button"
                   onClick={() => speak(latestInterviewerMsg.text)}
-                  className="text-[11px] text-[#C8FF32] hover:underline inline-flex items-center gap-1"
+                  className="text-[11px] text-[#F6A33B] hover:underline inline-flex items-center gap-1"
                 >
                   <RotateCcw className="w-3 h-3" /> Replay
                 </button>
@@ -971,7 +971,7 @@ export default function LiveInterviewRoomPage() {
                 <button
                   type="button"
                   onClick={replaySimulation}
-                  className="text-[11px] text-[#C8FF32] hover:underline"
+                  className="text-[11px] text-[#F6A33B] hover:underline"
                 >
                   Reset Demo
                 </button>
@@ -983,11 +983,11 @@ export default function LiveInterviewRoomPage() {
                   key={item.id}
                   className={`p-3 rounded-xl ${
                     item.speaker === "interviewer"
-                      ? "bg-[#C8FF32]/10 border border-[#C8FF32]/30 text-white"
+                      ? "bg-[#F6A33B]/10 border border-[#F6A33B]/30 text-white"
                       : "bg-white/[0.04] border border-white/10 text-white ml-4"
                   }`}
                 >
-                  <p className={`text-[10px] font-bold uppercase tracking-wider mb-0.5 ${item.speaker === "interviewer" ? "text-[#C8FF32]" : "text-[#C8FF32]"}`}>
+                  <p className={`text-[10px] font-bold uppercase tracking-wider mb-0.5 ${item.speaker === "interviewer" ? "text-[#F6A33B]" : "text-[#F6A33B]"}`}>
                     {item.speaker === "interviewer" ? profileMeta.name : "You"}
                   </p>
                   <p className="leading-relaxed">{item.text}</p>
@@ -1034,7 +1034,7 @@ export default function LiveInterviewRoomPage() {
                     onClick={() => setDraftAnswer(simSampleInput)}
                     className="btn-secondary text-[11px] px-3 py-1.5"
                   >
-                    <Wand2 className="w-3 h-3 text-[#C8FF32]" /> Sample Answer
+                    <Wand2 className="w-3 h-3 text-[#F6A33B]" /> Sample Answer
                   </button>
                 ) : (
                   <span className="text-[11px] text-[#9CA3AF]">
@@ -1192,7 +1192,7 @@ export default function LiveInterviewRoomPage() {
                   type="checkbox"
                   checked={handsFree}
                   onChange={(e) => setHandsFree(e.target.checked)}
-                  className="accent-[#C8FF32] w-4 h-4"
+                  className="accent-[#F6A33B] w-4 h-4"
                 />
               </label>
               <label className="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/10">
@@ -1201,7 +1201,7 @@ export default function LiveInterviewRoomPage() {
                   type="checkbox"
                   checked={bargeInEnabled}
                   onChange={(e) => setBargeInEnabled(e.target.checked)}
-                  className="accent-[#C8FF32] w-4 h-4"
+                  className="accent-[#F6A33B] w-4 h-4"
                 />
               </label>
               <div>
@@ -1223,7 +1223,7 @@ export default function LiveInterviewRoomPage() {
                   step="0.05"
                   value={ttsRate}
                   onChange={(e) => setTtsRate(Number(e.target.value))}
-                  className="w-full accent-[#C8FF32]"
+                  className="w-full accent-[#F6A33B]"
                 />
               </div>
             </div>
@@ -1233,7 +1233,7 @@ export default function LiveInterviewRoomPage() {
 
       {/* Optional Non-Intrusive Feedback Panel (Section 13) */}
       {showEvalPanel && (
-        <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#11141A] text-white border-l-2 border-[#C8FF32] p-6 overflow-y-auto space-y-4 shadow-2xl">
+        <div className="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-[#1E2229] text-white border-l-2 border-[#F6A33B] p-6 overflow-y-auto space-y-4 shadow-2xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <h3 className="text-base font-bold text-white">Optional Evaluation Notes</h3>
             <button type="button" onClick={() => setShowEvalPanel(false)} className="text-[#9CA3AF] hover:text-white">
@@ -1251,12 +1251,12 @@ export default function LiveInterviewRoomPage() {
                   <span>
                     Turn {ev.turn_number || idx + 1}
                     {ev.interviewer_emotion ? (
-                      <span className="ml-2 text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-white/[0.08] text-[#C8FF32]">
+                      <span className="ml-2 text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-white/[0.08] text-[#F6A33B]">
                         {ev.interviewer_emotion}
                       </span>
                     ) : null}
                   </span>
-                  <span className={(ev.weighted_score || 0) < 55 ? "text-rose-300" : "text-[#C8FF32]"}>
+                  <span className={(ev.weighted_score || 0) < 55 ? "text-rose-300" : "text-[#F6A33B]"}>
                     {Math.round(ev.weighted_score || 0)}/100
                   </span>
                 </div>

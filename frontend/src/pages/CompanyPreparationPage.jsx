@@ -23,12 +23,12 @@ export default function CompanyPreparationPage() {
       subtitle="Dedicated preparation tracks for TCS, Infosys, Wipro, Accenture, Cognizant, Capgemini & Zoho"
     >
       <PageReveal className="space-y-6">
-        <div className="rounded-2xl border border-[#C8FF32]/30 bg-[#C8FF32]/10 px-5 py-3.5 flex items-start gap-3 text-xs text-[#9CA3AF]">
-          <Info className="w-4 h-4 text-[#C8FF32] shrink-0 mt-0.5" />
+        <div className="rounded-2xl border border-[#F6A33B]/30 bg-[#F6A33B]/10 px-5 py-3.5 flex items-start gap-3 text-xs text-[#9CA3AF]">
+          <Info className="w-4 h-4 text-[#F6A33B] shrink-0 mt-0.5" />
           <span>
             <strong className="text-white">Transparency Notice:</strong> All company prep questions
             and patterns below are{" "}
-            <strong className="text-[#C8FF32]">AI-generated & curated practice material</strong> for
+            <strong className="text-[#F6A33B]">AI-generated & curated practice material</strong> for
             student readiness and are NOT presented as verified official past exam questions.
           </span>
         </div>
@@ -44,12 +44,12 @@ export default function CompanyPreparationPage() {
                 onClick={() => setSelected(c)}
                 className={`rounded-2xl p-4 text-center border transition-all ${
                   active
-                    ? "bg-gradient-to-br from-[#C8FF32]/18 to-[#9D8CFF]/15 border-[#C8FF32] shadow-glow"
+                    ? "bg-gradient-to-br from-[#F6A33B]/18 to-[#9D8CFF]/15 border-[#F6A33B] shadow-glow"
                     : "glass-card-hover border-white/10"
                 }`}
               >
                 <Building2
-                  className={`w-5 h-5 mx-auto mb-2 ${active ? "text-[#C8FF32]" : "text-[#9CA3AF]"}`}
+                  className={`w-5 h-5 mx-auto mb-2 ${active ? "text-[#F6A33B]" : "text-[#9CA3AF]"}`}
                 />
                 <p className="text-sm font-bold text-white">{c.name}</p>
                 <p className="text-[10px] text-[#9CA3AF] mt-0.5">{c.tracks.length} tracks</p>
@@ -67,7 +67,7 @@ export default function CompanyPreparationPage() {
                   {selected.tracks.map((tr) => (
                     <span
                       key={tr}
-                      className="text-xs px-2.5 py-0.5 rounded-full bg-[#C8FF32] text-[#090B0E] font-bold border border-[#C8FF32]/25"
+                      className="text-xs px-2.5 py-0.5 rounded-full bg-[#F6A33B] text-[#16191E] font-bold border border-[#F6A33B]/25"
                     >
                       {tr}
                     </span>
@@ -108,14 +108,14 @@ export default function CompanyPreparationPage() {
                     <span className="px-2.5 py-0.5 rounded-full bg-[#9D8CFF]/18 text-[#C4B5FD] font-semibold">
                       {q.category} · {q.difficulty}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-[#C8FF32]">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-[#F6A33B]">
                       <Sparkles className="w-3 h-3" /> AI-Generated Practice
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-white">{q.title}</h3>
                   <p className="text-sm text-[#9CA3AF]">{q.question_text}</p>
                   <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3 text-xs text-white">
-                    <strong className="text-[#C8FF32]">Approach: </strong>
+                    <strong className="text-[#F6A33B]">Approach: </strong>
                     {q.sample_answer}
                   </div>
                 </div>

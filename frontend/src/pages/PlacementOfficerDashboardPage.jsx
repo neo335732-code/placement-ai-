@@ -78,8 +78,8 @@ export default function PlacementOfficerDashboardPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" />
                   <XAxis dataKey="department" stroke="#9CA3AF" fontSize={11} />
                   <YAxis domain={[0, 100]} stroke="#9CA3AF" fontSize={11} />
-                  <Tooltip contentStyle={{ background: "#11141A", borderRadius: "12px", color: "#FFFFFF", border: "1px solid rgba(200,255,50,0.45)" }} />
-                  <Bar dataKey="average_score" fill="#C8FF32" radius={[8, 8, 0, 0]} />
+                  <Tooltip contentStyle={{ background: "#1E2229", borderRadius: "12px", color: "#FFFFFF", border: "1px solid rgba(246, 163, 59,0.45)" }} />
+                  <Bar dataKey="average_score" fill="#F6A33B" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -93,7 +93,7 @@ export default function PlacementOfficerDashboardPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" />
                   <XAxis type="number" stroke="#9CA3AF" fontSize={11} allowDecimals={false} />
                   <YAxis dataKey="skill" type="category" width={130} stroke="#9CA3AF" fontSize={11} />
-                  <Tooltip contentStyle={{ background: "#11141A", borderRadius: "12px", color: "#FFFFFF", border: "1px solid rgba(200,255,50,0.45)" }} />
+                  <Tooltip contentStyle={{ background: "#1E2229", borderRadius: "12px", color: "#FFFFFF", border: "1px solid rgba(246, 163, 59,0.45)" }} />
                   <Bar dataKey="count" fill="#9D8CFF" radius={[0, 8, 8, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -206,7 +206,7 @@ export default function PlacementOfficerDashboardPage() {
                     <td className="px-5 py-3.5 text-xs text-[#9CA3AF]">{st.department}</td>
                     <td className="px-5 py-3.5 text-white">{st.cgpa !== null ? st.cgpa : "Private"}</td>
                     <td className="px-5 py-3.5 text-white">{st.interviews_completed}</td>
-                    <td className="px-5 py-3.5 font-bold text-[#C8FF32]">
+                    <td className="px-5 py-3.5 font-bold text-[#F6A33B]">
                       {st.average_score !== null ? `${st.average_score}%` : "Private"}
                     </td>
                   </tr>

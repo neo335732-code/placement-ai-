@@ -95,7 +95,7 @@ export default function SettingsPage() {
         {/* Voice & Accessibility Preferences */}
         <div className="glass-card rounded-2xl p-6 space-y-4">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <Volume2 className="w-4 h-4 text-[#C8FF32]" />
+            <Volume2 className="w-4 h-4 text-[#F6A33B]" />
             Voice Synthesis & Accessibility
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
@@ -105,7 +105,7 @@ export default function SettingsPage() {
                 type="checkbox"
                 checked={voiceEnabled}
                 onChange={(e) => setVoiceEnabled(e.target.checked)}
-                className="w-4 h-4 accent-[#C8FF32]"
+                className="w-4 h-4 accent-[#F6A33B]"
               />
             </label>
             <label className="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/10">
@@ -114,7 +114,7 @@ export default function SettingsPage() {
                 type="checkbox"
                 checked={reducedMotion}
                 onChange={(e) => setReducedMotion(e.target.checked)}
-                className="w-4 h-4 accent-[#C8FF32]"
+                className="w-4 h-4 accent-[#F6A33B]"
               />
             </label>
             <div>
@@ -129,7 +129,7 @@ export default function SettingsPage() {
               </select>
             </div>
           </div>
-          <label className="flex items-center justify-between p-3.5 rounded-xl bg-[#C8FF32]/10 border border-[#C8FF32]/25 text-xs sm:text-sm">
+          <label className="flex items-center justify-between p-3.5 rounded-xl bg-[#F6A33B]/10 border border-[#F6A33B]/25 text-xs sm:text-sm">
             <div>
               <p className="font-semibold text-white">Authorize Placement Officer Access</p>
               <p className="text-[11px] text-[#9CA3AF]">
@@ -140,7 +140,7 @@ export default function SettingsPage() {
               type="checkbox"
               checked={shareWithCell}
               onChange={(e) => setShareWithCell(e.target.checked)}
-              className="w-4 h-4 accent-[#C8FF32] shrink-0 ml-3"
+              className="w-4 h-4 accent-[#F6A33B] shrink-0 ml-3"
             />
           </label>
           <div className="max-w-md text-xs text-[#9CA3AF]">
@@ -153,7 +153,7 @@ export default function SettingsPage() {
                 step="0.05"
                 value={ttsRate}
                 onChange={(e) => setTtsRate(e.target.value)}
-                className="w-full accent-[#C8FF32]"
+                className="w-full accent-[#F6A33B]"
               />
             </div>
           </div>
@@ -165,7 +165,7 @@ export default function SettingsPage() {
         {/* AI Provider Session Key */}
         <form onSubmit={saveSessionKey} className="glass-card rounded-2xl p-6 space-y-4">
           <h3 className="text-base font-bold text-white flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-[#C8FF32]" />
+            <KeyRound className="w-4 h-4 text-[#F6A33B]" />
             AI Provider Configuration (Session Override)
           </h3>
           <p className="text-xs text-[#9CA3AF]">
@@ -228,7 +228,7 @@ export default function SettingsPage() {
 
           <div className="glass-card rounded-2xl p-6 space-y-3">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Shield className="w-4 h-4 text-[#C8FF32]" />
+              <Shield className="w-4 h-4 text-[#F6A33B]" />
               Privacy & Data Control
             </h3>
             <p className="text-xs text-[#9CA3AF]">

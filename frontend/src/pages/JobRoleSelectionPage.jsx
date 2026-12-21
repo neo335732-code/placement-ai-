@@ -134,13 +134,13 @@ export default function JobRoleSelectionPage() {
             onClick={() => setShowCustom((v) => !v)}
             className="btn-secondary text-xs"
           >
-            <Plus className="w-4 h-4 text-[#C8FF32]" />
+            <Plus className="w-4 h-4 text-[#F6A33B]" />
             {showCustom ? "Close Custom Role" : "Create Custom Job Role"}
           </button>
         </div>
 
         {showCustom && (
-          <form onSubmit={handleCreateCustom} className="glass-card rounded-2xl p-6 space-y-4 border border-[#C8FF32]/30">
+          <form onSubmit={handleCreateCustom} className="glass-card rounded-2xl p-6 space-y-4 border border-[#F6A33B]/30">
             <h3 className="text-sm font-bold text-white">Add Custom Job Role</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <input
@@ -190,13 +190,13 @@ export default function JobRoleSelectionPage() {
                 onClick={() => chooseRole(r)}
                 className={`text-left rounded-2xl p-4 transition-all border ${
                   active
-                    ? "bg-gradient-to-br from-[#C8FF32]/15 to-[#9D8CFF]/15 border-[#C8FF32]/60 shadow-glow"
+                    ? "bg-gradient-to-br from-[#F6A33B]/15 to-[#9D8CFF]/15 border-[#F6A33B]/60 shadow-glow"
                     : "glass-card-hover border-white/10"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Briefcase className={`w-4 h-4 ${active ? "text-[#C8FF32]" : "text-[#A16207]"}`} />
-                  {active && <Check className="w-4 h-4 text-[#C8FF32]" />}
+                  <Briefcase className={`w-4 h-4 ${active ? "text-[#F6A33B]" : "text-[#A16207]"}`} />
+                  {active && <Check className="w-4 h-4 text-[#F6A33B]" />}
                 </div>
                 <p className="text-sm font-bold text-white">{r.title}</p>
                 <p className="text-[11px] text-[#9CA3AF] mt-0.5">{r.category}</p>
@@ -217,7 +217,7 @@ export default function JobRoleSelectionPage() {
 
         {/* Personalization Panel */}
         {selectedRole && (
-          <div className="glass-card rounded-2xl p-6 space-y-5 border border-[#C8FF32]/25">
+          <div className="glass-card rounded-2xl p-6 space-y-5 border border-[#F6A33B]/25">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 className="text-lg font-bold text-white">{selectedRole.title}</h3>
@@ -289,7 +289,7 @@ export default function JobRoleSelectionPage() {
                       onClick={() => toggleSkill(sk)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
                         active
-                          ? "bg-[#C8FF32] text-[#090B0E] border-[#090B0E] font-bold"
+                          ? "bg-[#F6A33B] text-[#16191E] border-[#16191E] font-bold"
                           : "bg-white/[0.04] text-[#9CA3AF] border-white/10"
                       }`}
                     >
@@ -307,7 +307,7 @@ export default function JobRoleSelectionPage() {
                   Optional Job Description (paste JD or upload `.txt`)
                 </label>
                 <div className="flex items-center gap-3">
-                  <label className="text-xs text-[#C8FF32] cursor-pointer hover:underline">
+                  <label className="text-xs text-[#F6A33B] cursor-pointer hover:underline">
                     Upload JD File
                     <input
                       type="file"
@@ -323,7 +323,7 @@ export default function JobRoleSelectionPage() {
                     type="button"
                     onClick={handleAnalyzeJd}
                     disabled={!jdText.trim() || analyzingJd}
-                    className="inline-flex items-center gap-1 text-xs text-[#C8FF32] hover:underline disabled:opacity-40"
+                    className="inline-flex items-center gap-1 text-xs text-[#F6A33B] hover:underline disabled:opacity-40"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     {analyzingJd ? "Analyzing JD..." : "Extract JD Competencies"}
@@ -340,8 +340,8 @@ export default function JobRoleSelectionPage() {
             </div>
 
             {jdAnalysis && (
-              <div className="rounded-xl bg-[#11141A] border border-[#C8FF32]/30 p-4 space-y-2 text-xs">
-                <p className="font-bold text-[#C8FF32]">AI Job Description Strategy</p>
+              <div className="rounded-xl bg-[#1E2229] border border-[#F6A33B]/30 p-4 space-y-2 text-xs">
+                <p className="font-bold text-[#F6A33B]">AI Job Description Strategy</p>
                 <p className="text-white">{jdAnalysis.interview_strategy}</p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {(jdAnalysis.core_competencies || []).map((c) => (

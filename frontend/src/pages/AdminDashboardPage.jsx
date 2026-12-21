@@ -95,7 +95,7 @@ export default function AdminDashboardPage() {
           </div>
           <div>
             <span className="text-[#9CA3AF]">AI Provider: </span>
-            <strong className="text-[#C8FF32]">
+            <strong className="text-[#F6A33B]">
               {systemStatus?.ai_engine?.provider} ({systemStatus?.ai_engine?.model}) —{" "}
               {systemStatus?.ai_engine?.configured ? "Configured" : "Not Configured"}
             </strong>
@@ -133,7 +133,7 @@ export default function AdminDashboardPage() {
                       <select
                         value={u.role}
                         onChange={(e) => updateUser(u.id, { role: e.target.value })}
-                        className="bg-[#11141A] border border-white/10 rounded-lg text-xs px-2.5 py-1.5 text-white"
+                        className="bg-[#1E2229] border border-white/10 rounded-lg text-xs px-2.5 py-1.5 text-white"
                       >
                         <option value="student">student</option>
                         <option value="officer">officer</option>
@@ -164,7 +164,7 @@ export default function AdminDashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <form onSubmit={addQuestion} className="glass-card rounded-2xl p-6 space-y-3">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Plus className="w-4 h-4 text-[#C8FF32]" />
+              <Plus className="w-4 h-4 text-[#F6A33B]" />
               Add Question Bank Item
             </h3>
             <input
@@ -232,7 +232,7 @@ export default function AdminDashboardPage() {
                   className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs flex items-center justify-between gap-2"
                 >
                   <div>
-                    <p className="font-mono text-[#C8FF32]">{log.action}</p>
+                    <p className="font-mono text-[#F6A33B]">{log.action}</p>
                     <p className="text-[#9CA3AF]">{log.resource}</p>
                   </div>
                   <span className="text-[11px] text-[#9CA3AF]">
