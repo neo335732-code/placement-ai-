@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLACEMENT AI — Judge Pitch Explainer (English & Tanglish)</title>
+  <style>
+    :root {
+      --bg: #070A16;
+      --card: #0B1020;
+      --blue: #4285FF;
+      --purple: #8757FF;
+      --cyan: #38DFFF;
+      --text: #FFFFFF;
+      --muted: #A4AEC5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, Segoe UI, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 10, 22, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 14px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+    .brand span { color: var(--cyan); }
+    .btn {
+      border: 1px solid rgba(56,223,255,0.5);
+      background: rgba(56,223,255,0.14);
+      color: var(--cyan);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #fff;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 36px 20px; }
+    .hero { text-align: center; max-width: 800px; margin: 0 auto 44px; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--cyan); background: rgba(66,133,255,0.15); border: 1px solid rgba(66,133,255,0.35);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+    .sub { color: var(--muted); font-size: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; margin-bottom: 40px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 40px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 40px; }
+    .card {
+      background: linear-gradient(160deg, rgba(16,24,48,0.8), rgba(11,16,32,0.85));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .card.prob { border-color: rgba(251,113,133,0.35); }
+    .card.sol { border-color: rgba(56,223,255,0.45); box-shadow: 0 0 36px -14px rgba(66,133,255,0.45); }
+    .card h2 { font-size: 20px; margin-bottom: 16px; }
+    .prob h2 { color: #fda4af; }
+    .sol h2 { color: var(--cyan); }
+    .item {
+      background: rgba(7,10,22,0.75);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .item:last-child { margin-bottom: 0; }
+    .item h3 { font-size: 14px; color: #fff; margin-bottom: 4px; }
+    .item p { font-size: 13px; color: var(--muted); }
+    .sec-title { text-align: center; font-size: 24px; font-weight: 800; margin-bottom: 20px; }
+    .step-num { font-family: monospace; font-size: 22px; font-weight: 800; color: var(--cyan); margin-bottom: 8px; }
+    .qa-q { color: var(--cyan); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+    .qa-a { color: var(--muted); font-size: 13px; }
+    .actions { text-align: center; margin-top: 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">PLACEMENT <span>AI</span> — Judge Pitch</div>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <button id="toggleLang" class="btn" onclick="switchLang()">Switch to Simple English</button>
+      <a class="btn-primary" href="http://127.0.0.1:5190/">Open Live App (localhost:5190)</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <div id="badge" class="badge">SRIT HACKATHON · TANGLISH JUDGE EXPLAINER</div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub" class="sub"></p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card prob">
+        <h2 id="probTitle"></h2>
+        <div id="probList"></div>
+      </div>
+      <div class="card sol">
+        <h2 id="solTitle"></h2>
+        <div id="solList"></div>
+      </div>
+    </div>
+
+    <h2 id="flowTitle" class="sec-title"></h2>
+    <div id="flowGrid" class="grid-4"></div>
+
+    <h2 id="qaTitle" class="sec-title"></h2>
+    <div id="qaGrid" class="grid-3"></div>
+
+    <div class="actions">
+      <a class="btn-primary" href="http://127.0.0.1:5190/">Demo 1: Snap-to-Enter</a>
+      <a class="btn-primary" href="http://127.0.0.1:5190/interview/live">Demo 2: 3D Human Interview Studio</a>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      tanglish: {
+        toggle: "Switch to Simple English",
+        badge: "SRIT HACKATHON · TANGLISH JUDGE EXPLAINER",
+        heroTitle: "Namma PLACEMENT AI Enna Pannum? — Simple Tanglish Explanation",
+        heroSub: "Problem statement enna, namma solution eppadi work aagudhu, idha eppadi implement pannirukkom nu judges-ku easy-aa explain panna indha page.",
+        probTitle: "1. Ippo Irukkura Problem Enna?",
+        probs: [
+          ["Ellarum Ore Common PDF Dhaan Padikkiranga", "Students placement-ku prepare pannumbothu common website questions mattum padikkiranga. Avanga own resume-la irukkura projects, skills pathi yarume question kekka maatanga."],
+          ["Proper Feedback Kedaikadhu", "Oru student answer sonnaalum, adhula technical accuracy evlo %, enna points miss aachu nu yaarum solli thara maatanga."],
+          ["Cross-Question (Follow-Up) Bayam", "Real interview-la HR or Tech panel namma sonna answer-la irundhe adutha question keppanga. Normal MCQ quiz websites idha panna mudiyadhu."],
+          ["Placement Cell-ku Clear Visibility Illai", "Company campus-ku varradhuku munnadi, endha department students endha skill-la weak-aa irukkanga nu Placement Officer-ku theriyadhu."]
+        ],
+        solTitle: "2. Namma Solution: PLACEMENT AI",
+        sols: [
+          ["Signature Snap-to-Enter Entry", "Site open pannumbothu browser mic local-aa finger snap sound detect pannum (audio record/upload aagadhu). Oru snap pannadhum 3D title particles-aa vedichu site open aagum!"],
+          ["Student Resume Read Panni Question Kekum", "PDF illa Word (.docx) resume upload panna, Python backend adhula irukkura skills, projects ellam eduthu, adhu base panni personal questions ready pannum."],
+          ["Live 3D Human Interviewer (Video Call Feel)", "Male/Female HR & Technical interviewers (4 profiles) irukkanga. Blinking, head nod, hand gesture, lip-sync oda namma pesuradha kettutu follow-up keppanga!"],
+          ["5 Criteria Mark + PDF Report + 7-Day Plan", "Technical (35%), Relevance (25%), Completeness (20%), Clarity (10%), Problem-Solving (10%) nu mark pottu PDF report & 7-day daily study plan tharum."]
+        ],
+        flowTitle: "3. App Eppadi Work Aagudhu? (4 Steps)",
+        steps: [
+          ["01 · Snap & Enter", "Finger snap (illa Click/Enter) panni 3D particle intro moolama ulla varalam."],
+          ["02 · Resume & Role", "PDF/DOCX resume upload panni, 10+ job roles & company track select pannalam."],
+          ["03 · Human AI Interview", "Mic-la voice-aa illa text-aa pesunga; AI interrupt detect panni follow-up kekkum."],
+          ["04 · Report & Coding", "PDF report download, Python/Java/JS/C coding test & 7-day tasks follow pannalam."]
+        ],
+        qaTitle: "4. Judges Kekura Questions & Simple Answers",
+        qas: [
+          ["ChatGPT-kum idhukkum enna difference?", "ChatGPT verum chat box. PLACEMENT AI-la real PDF/DOCX resume parser, 3D human voice video studio, 5-axis exact weighted marks, PDF reports, 7-day planner, isolated coding sandbox & College Officer analytics ellame irukku."],
+          ["Microphone & camera privacy safe-aa?", "100% safe. Snap detection & camera preview browser memory-la mattum dhaan run aagum—oru audio/video-vum server-ku upload aagadhu."],
+          ["Server-la student code run panna safe-aa?", "Student submit panra C/Java/Python/JS code-a namma server-la run panna maatom—isolated external sandbox (Piston / Judge0) moolama mattum execute pannuvom."]
+        ]
+      },
+      en: {
+        toggle: "Switch to Tanglish",
+        badge: "SRIT HACKATHON · SIMPLE ENGLISH EXPLAINER",
+        heroTitle: "Why We Built PLACEMENT AI — Explained Simply",
+        heroSub: "A clean walkthrough of the Problem Statement, our AI Interview Solution, and how it works in plain words.",
+        probTitle: "1. The Real Problem Today",
+        probs: [
+          ["Generic Questions Ignore Student Resumes", "Students memorize common PDFs and fixed MCQs. Nobody asks tailored questions on their actual projects or skills."],
+          ["No Structured Feedback", "Students rarely know how accurate, complete, or clear their spoken answers are."],
+          ["No Real Follow-Up Practice", "Human interviewers ask cross-questions based on your previous reply. Static quiz apps cannot do that."],
+          ["No Campus Readiness Visibility", "Placement Officers lack live department-wise data on student skill gaps before companies arrive."]
+        ],
+        solTitle: "2. Our Solution: PLACEMENT AI",
+        sols: [
+          ["Signature Snap-to-Enter Welcome", "Local browser Web Audio detects a finger snap (never recorded/uploaded) and triggers a 3D particle scatter into the app."],
+          ["Real Resume Intelligence (PDF & DOCX)", "Reads projects, skills, and education from uploaded resumes to generate personalized interview questions."],
+          ["Realistic 3D Human Interview Studio", "4 HR & Technical human profiles with blinking, nodding, hand gestures, lip-sync, voice STT/TTS, and barge-in interruption."],
+          ["5-Metric Rubric + PDF Report + 7-Day Coach", "Scores Accuracy (35%), Relevance (25%), Completeness (20%), Clarity (10%), and Problem-Solving (10%), then creates PDF reports & daily study plans."]
+        ],
+        flowTitle: "3. How It Works (4 Simple Steps)",
+        steps: [
+          ["01 · Snap & Enter", "Snap your fingers (or click) to enter through our 3D particle intro."],
+          ["02 · Resume & Role", "Upload PDF/DOCX resume and choose from 10+ job roles or a custom JD."],
+          ["03 · Live Human AI", "Speak or type in the video-call room while the interviewer listens and follows up."],
+          ["04 · Report & Plan", "Download PDF report, practice coding in Py/Java/JS/C, and follow your 7-day plan."]
+        ],
+        qaTitle: "4. Quick Answers for Judges",
+        qas: [
+          ["How is this different from ChatGPT?", "ChatGPT is an unguided chat box. PLACEMENT AI combines PDF/DOCX resume parsing, a 3D human voice studio, fixed 5-axis rubric scoring, PDF reports, coding sandboxes, and Placement Officer analytics."],
+          ["Is mic/camera audio uploaded?", "No. Snap detection and camera preview run strictly in local browser memory; nothing is recorded or uploaded."],
+          ["How do you run student code safely?", "Untrusted Python, Java, JS, and C code never executes on our API server—it runs strictly via isolated Piston or Judge0 sandboxes."]
+        ]
+      }
+    };
+
+    let current = "tanglish";
+    function render() {
+      const d = DATA[current];
+      document.getElementById("toggleLang").textContent = d.toggle;
+      document.getElementById("badge").textContent = d.badge;
+      document.getElementById("heroTitle").textContent = d.heroTitle;
+      document.getElementById("heroSub").textContent = d.heroSub;
+      document.getElementById("probTitle").textContent = d.probTitle;
+      document.getElementById("solTitle").textContent = d.solTitle;
+      document.getElementById("flowTitle").textContent = d.flowTitle;
+      document.getElementById("qaTitle").textContent = d.qaTitle;
+
+      document.getElementById("probList").innerHTML = d.probs
+        .map(([h, b]) => `<div class="item"><h3>${h}</h3><p>${b}</p></div>`).join("");
+      document.getElementById("solList").innerHTML = d.sols
+        .map(([h, b]) => `<div class="item"><h3>${h}</h3><p>${b}</p></div>`).join("");
+      document.getElementById("flowGrid").innerHTML = d.steps
+        .map(([t, desc]) => `<div class="card"><div class="step-num">${t}</div><p style="font-size:13px;color:var(--muted)">${desc}</p></div>`).join("");
+      document.getElementById("qaGrid").innerHTML = d.qas
+        .map(([q, a]) => `<div class="card"><div class="qa-q">${q}</div><div class="qa-a">${a}</div></div>`).join("");
+    }
+    function switchLang() {
+      current = current === "tanglish" ? "en" : "tanglish";
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
