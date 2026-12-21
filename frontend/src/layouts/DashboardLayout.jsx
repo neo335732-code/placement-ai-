@@ -87,11 +87,11 @@ export default function DashboardLayout({ children, title, subtitle }) {
               onClick={() => setMobileOpen(false)}
               className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-all ${
                 active
-                  ? "bg-[#C8FF32] text-[#090B0E] border border-[#C8FF32] shadow-glow font-bold"
+                  ? "bg-[#F6A33B] text-[#16191E] border border-[#F6A33B] shadow-glow font-bold"
                   : "text-[#9CA3AF] hover:text-white hover:bg-white/[0.05] font-medium"
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#090B0E]" : "text-[#C8FF32]/85"}`} />
+              <Icon className={`w-4 h-4 shrink-0 ${active ? "text-[#16191E]" : "text-[#F6A33B]/85"}`} />
               <span>{item.label}</span>
             </Link>
           );
@@ -104,12 +104,12 @@ export default function DashboardLayout({ children, title, subtitle }) {
             <span className="text-[#9CA3AF] font-medium">AI Engine</span>
             <span
               className={`inline-flex items-center gap-1.5 font-semibold ${
-                systemStatus?.ai_engine?.configured ? "text-[#C8FF32]" : "text-[#9D8CFF]"
+                systemStatus?.ai_engine?.configured ? "text-[#F6A33B]" : "text-[#9D8CFF]"
               }`}
             >
               <span
                 className={`w-2 h-2 rounded-full ${
-                  systemStatus?.ai_engine?.configured ? "bg-[#C8FF32] animate-pulse" : "bg-[#9D8CFF]"
+                  systemStatus?.ai_engine?.configured ? "bg-[#F6A33B] animate-pulse" : "bg-[#9D8CFF]"
                 }`}
               />
               {systemStatus?.ai_engine?.configured ? systemStatus.ai_engine.provider : "Needs Key"}
@@ -128,7 +128,7 @@ export default function DashboardLayout({ children, title, subtitle }) {
             type="button"
             onClick={handleLogout}
             title="Sign Out"
-            className="p-2 rounded-lg text-[#9CA3AF] hover:text-[#090B0E] hover:bg-[#C8FF32] transition-colors"
+            className="p-2 rounded-lg text-[#9CA3AF] hover:text-[#16191E] hover:bg-[#F6A33B] transition-colors"
           >
             <LogOut className="w-4 h-4" />
           </button>
@@ -138,13 +138,13 @@ export default function DashboardLayout({ children, title, subtitle }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#090B0E] text-white flex relative">
+    <div className="min-h-screen bg-[#16191E] text-white flex relative">
       <div className="fixed inset-0 cyber-grid opacity-70 pointer-events-none" />
-      <div className="fixed -top-40 right-1/4 w-[480px] h-[480px] rounded-full bg-[#C8FF32]/5 blur-[140px] pointer-events-none" />
+      <div className="fixed -top-40 right-1/4 w-[480px] h-[480px] rounded-full bg-[#F6A33B]/5 blur-[140px] pointer-events-none" />
       <div className="fixed bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-[#9D8CFF]/8 blur-[140px] pointer-events-none" />
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-68 w-[268px] shrink-0 flex-col bg-[#0D1016]/95 border-r border-white/[0.08] sticky top-0 h-screen z-20">
+      <aside className="hidden lg:flex w-68 w-[268px] shrink-0 flex-col bg-[#1B1F25]/95 border-r border-white/[0.08] sticky top-0 h-screen z-20">
         <SidebarContent />
       </aside>
 
@@ -155,7 +155,7 @@ export default function DashboardLayout({ children, title, subtitle }) {
             className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-72 bg-[#0D1016] border-r border-white/10 h-full">
+          <aside className="relative z-10 w-72 bg-[#1B1F25] border-r border-white/10 h-full">
             <SidebarContent />
           </aside>
         </div>
@@ -163,12 +163,12 @@ export default function DashboardLayout({ children, title, subtitle }) {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col relative z-10">
-        <header className="sticky top-0 z-30 bg-[#090B0E]/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-[#16191E]/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-xl bg-white/[0.05] border border-white/12 text-[#C8FF32]"
+              className="lg:hidden p-2 rounded-xl bg-white/[0.05] border border-white/12 text-[#F6A33B]"
             >
               <Menu className="w-5 h-5" />
             </button>

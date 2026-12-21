@@ -88,7 +88,7 @@ export default function InterviewHistoryPage() {
                           className={`text-xs px-2.5 py-1 rounded-full capitalize ${
                             s.status === "completed"
                               ? "bg-emerald-500/15 text-emerald-300"
-                              : "bg-[#C8FF32] text-[#090B0E] font-bold"
+                              : "bg-[#F6A33B] text-[#16191E] font-bold"
                           }`}
                         >
                           {s.status}

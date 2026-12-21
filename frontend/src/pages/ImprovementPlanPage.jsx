@@ -65,7 +65,7 @@ export default function ImprovementPlanPage() {
         <div className="glass-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-[#9D8CFF]/35">
           <div className="space-y-1">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <Target className="w-5 h-5 text-[#C8FF32]" />
+              <Target className="w-5 h-5 text-[#F6A33B]" />
               Adaptive Career Coaching Plan
             </h2>
             <p className="text-xs sm:text-sm text-[#9CA3AF]">
@@ -106,14 +106,14 @@ export default function ImprovementPlanPage() {
           <div className="lg:col-span-7 glass-card rounded-2xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-white">Daily Action Checklist</h3>
-              <span className="text-xs font-mono text-[#C8FF32]">
+              <span className="text-xs font-mono text-[#F6A33B]">
                 {completedCount} / {tasks.length} Done ({pct}%)
               </span>
             </div>
 
             <div className="h-2 rounded-full bg-white/[0.08] overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#C8FF32] to-[#9D8CFF] transition-all duration-300"
+                className="h-full bg-gradient-to-r from-[#F6A33B] to-[#9D8CFF] transition-all duration-300"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -132,7 +132,7 @@ export default function ImprovementPlanPage() {
                     className={`w-full text-left p-4 rounded-xl border transition-all flex items-start gap-3 ${
                       t.is_completed
                         ? "bg-emerald-500/15 border-emerald-600/35"
-                        : "bg-white/[0.04] border-white/10 hover:border-[#C8FF32]/35"
+                        : "bg-white/[0.04] border-white/10 hover:border-[#F6A33B]/35"
                     }`}
                   >
                     {t.is_completed ? (
@@ -149,7 +149,7 @@ export default function ImprovementPlanPage() {
                         >
                           Day {t.day_number}: {t.title}
                         </p>
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#C8FF32] text-[#090B0E] font-bold">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F6A33B] text-[#16191E] font-bold">
                           {t.skill_tag}
                         </span>
                       </div>
@@ -195,18 +195,18 @@ export default function ImprovementPlanPage() {
                       <YAxis domain={[0, 100]} stroke="#9CA3AF" fontSize={11} />
                       <Tooltip
                         contentStyle={{
-                          background: "#11141A",
+                          background: "#1E2229",
                           color: "#FFFFFF",
-                          border: "1px solid rgba(200,255,50,0.45)",
+                          border: "1px solid rgba(246, 163, 59,0.45)",
                           borderRadius: "12px",
                         }}
                       />
                       <Line
                         type="monotone"
                         dataKey="score"
-                        stroke="#C8FF32"
+                        stroke="#F6A33B"
                         strokeWidth={2.5}
-                        dot={{ fill: "#C8FF32", r: 4 }}
+                        dot={{ fill: "#F6A33B", r: 4 }}
                       />
                     </LineChart>
                   </ResponsiveContainer>

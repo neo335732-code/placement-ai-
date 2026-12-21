@@ -92,7 +92,7 @@ export default function CodingInterviewPage() {
         {/* Sandbox status strip */}
         <div className="glass-card rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-[#9CA3AF]">
-            <Code2 className="w-4 h-4 text-[#C8FF32]" />
+            <Code2 className="w-4 h-4 text-[#F6A33B]" />
             <span>
               Sandbox Provider:{" "}
               <strong className="text-white uppercase">{sandbox?.provider || "piston"}</strong> ·{" "}
@@ -109,7 +109,7 @@ export default function CodingInterviewPage() {
                 onClick={() => chooseProblem(p)}
                 className={`px-3 py-1.5 rounded-xl font-medium border transition-all ${
                   selected?.id === p.id
-                    ? "bg-[#C8FF32] text-[#090B0E] border-[#090B0E] font-bold"
+                    ? "bg-[#F6A33B] text-[#16191E] border-[#16191E] font-bold"
                     : "bg-white/[0.04] text-[#9CA3AF] border-white/10 hover:text-white"
                 }`}
               >
@@ -125,7 +125,7 @@ export default function CodingInterviewPage() {
             <div className="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-[#C8FF32] text-[#090B0E] font-bold">
+                  <span className="text-xs font-mono uppercase px-2.5 py-1 rounded-full bg-[#F6A33B] text-[#16191E] font-bold">
                     {selected.difficulty}
                   </span>
                   <span className="text-xs text-[#9CA3AF]">{selected.topic}</span>
@@ -147,14 +147,14 @@ export default function CodingInterviewPage() {
               <div className="space-y-3">
                 <p className="text-xs font-bold uppercase tracking-wider text-white">Examples</p>
                 {(selected.examples || []).map((ex, i) => (
-                  <div key={i} className="rounded-xl bg-[#0D1016] border border-[#C8FF32]/35 p-3.5 text-xs font-mono space-y-1">
+                  <div key={i} className="rounded-xl bg-[#1B1F25] border border-[#F6A33B]/35 p-3.5 text-xs font-mono space-y-1">
                     <p className="text-white">
-                      <span className="text-[#C8FF32]">Input:</span>
+                      <span className="text-[#F6A33B]">Input:</span>
                       <br />
                       {ex.input}
                     </p>
                     <p className="text-emerald-300">
-                      <span className="text-[#C8FF32]">Output:</span> {ex.output}
+                      <span className="text-[#F6A33B]">Output:</span> {ex.output}
                     </p>
                     {ex.explanation && (
                       <p className="text-white font-sans text-[11px]">{ex.explanation}</p>
@@ -266,7 +266,7 @@ export default function CodingInterviewPage() {
                       });
                     }
                   }}
-                  className="mt-3 w-full flex-1 rounded-xl bg-[#090B0E] border border-[#C8FF32]/30 p-4 font-mono text-xs sm:text-sm text-white leading-relaxed outline-none focus:border-[#C8FF32]"
+                  className="mt-3 w-full flex-1 rounded-xl bg-[#16191E] border border-[#F6A33B]/30 p-4 font-mono text-xs sm:text-sm text-white leading-relaxed outline-none focus:border-[#F6A33B]"
                 />
               </div>
 

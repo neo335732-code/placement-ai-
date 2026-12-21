@@ -51,13 +51,13 @@ export default function StudentProfilePage() {
       <PageReveal>
         <form onSubmit={handleSave} className="glass-card rounded-3xl p-6 sm:p-8 max-w-3xl space-y-5">
           <div className="flex items-center gap-4 pb-4 border-b border-white/10">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#C8FF32] to-[#9D8CFF] flex items-center justify-center shadow-glow">
-              <UserCircle2 className="w-8 h-8 text-[#090B0E]" />
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F6A33B] to-[#9D8CFF] flex items-center justify-center shadow-glow">
+              <UserCircle2 className="w-8 h-8 text-[#16191E]" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-white">{user?.full_name}</h2>
               <p className="text-xs text-[#9CA3AF]">
-                {user?.email} · Role: <span className="capitalize text-[#C8FF32]">{user?.role}</span>
+                {user?.email} · Role: <span className="capitalize text-[#F6A33B]">{user?.role}</span>
               </p>
             </div>
           </div>

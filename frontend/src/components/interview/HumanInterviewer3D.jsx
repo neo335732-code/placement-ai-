@@ -112,7 +112,7 @@ function makeRoomWallTexture() {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 512);
   // Subtle executive architectural seam panels in neon lime accent
-  ctx.strokeStyle = "rgba(200, 255, 50, 0.08)";
+  ctx.strokeStyle = "rgba(246, 163, 59, 0.08)";
   ctx.lineWidth = 2;
   for (let x = 64; x < 512; x += 128) {
     ctx.beginPath();
@@ -160,8 +160,8 @@ export default function HumanInterviewer3D({
     const height = container.clientHeight || 480;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#090b0e");
-    scene.fog = new THREE.Fog("#090b0e", 4.5, 11);
+    scene.background = new THREE.Color("#16191E");
+    scene.fog = new THREE.Fog("#16191E", 4.5, 11);
 
     const camera = new THREE.PerspectiveCamera(30, width / height, 0.1, 30);
     camera.position.set(0, 1.37, 2.52);
@@ -218,7 +218,7 @@ export default function HumanInterviewer3D({
     glassFrame.position.set(1.55, 1.65, -1.55);
     roomGroup.add(glassFrame);
 
-    const bokehColors = [0xc8ff32, 0x9d8cff, 0x82f7d8, 0xd4d4d8];
+    const bokehColors = [0xf6a33b, 0x9d8cff, 0x82f7d8, 0xd4d4d8];
     for (let i = 0; i < 14; i += 1) {
       const dot = new THREE.Mesh(
         new THREE.CircleGeometry(0.04 + (i % 3) * 0.02, 16),

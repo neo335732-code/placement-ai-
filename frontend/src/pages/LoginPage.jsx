@@ -35,9 +35,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090B0E] flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-[#16191E] flex items-center justify-center p-4 relative overflow-hidden">
       <div className="fixed inset-0 cyber-grid opacity-70 pointer-events-none" />
-      <div className="fixed -top-40 left-1/4 w-96 h-96 bg-[#C8FF32]/10 rounded-full blur-[130px]" />
+      <div className="fixed -top-40 left-1/4 w-96 h-96 bg-[#F6A33B]/10 rounded-full blur-[130px]" />
       <div className="fixed -bottom-40 right-1/4 w-96 h-96 bg-[#9D8CFF]/12 rounded-full blur-[130px]" />
 
       <div className="relative z-10 w-full max-w-md glass-card rounded-3xl p-8 border border-white/10">
@@ -45,7 +45,7 @@ export default function LoginPage() {
           <Link to="/">
             <BrandLogo />
           </Link>
-          <span className="text-xs text-[#C8FF32] font-mono font-semibold px-2.5 py-1 rounded-full bg-[#C8FF32]/12 border border-[#C8FF32]/30">
+          <span className="text-xs text-[#F6A33B] font-mono font-semibold px-2.5 py-1 rounded-full bg-[#F6A33B]/12 border border-[#F6A33B]/30">
             JWT Secured
           </span>
         </div>
@@ -114,12 +114,12 @@ export default function LoginPage() {
                 setSubmitting(false);
               }
             }}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#C8FF32]/15 border border-[#C8FF32]/40 text-xs font-bold text-[#C8FF32] hover:bg-[#C8FF32] hover:text-[#090B0E] transition-all"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#F6A33B]/15 border border-[#F6A33B]/40 text-xs font-bold text-[#F6A33B] hover:bg-[#F6A33B] hover:text-[#16191E] transition-all"
           >
             1-Click Judge Demo Login (Student Portal)
           </button>
           <p className="text-xs text-[#9CA3AF] flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#C8FF32]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#F6A33B]" />
             Or quick-fill any evaluation role:
           </p>
           <div className="grid grid-cols-3 gap-2">
@@ -131,7 +131,7 @@ export default function LoginPage() {
                   setEmail(acc.email);
                   setPassword(acc.pass);
                 }}
-                className="text-[11px] px-2 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#C8FF32]/50 text-[#9CA3AF] hover:text-white transition-all"
+                className="text-[11px] px-2 py-2 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#F6A33B]/50 text-[#9CA3AF] hover:text-white transition-all"
               >
                 {acc.label}
               </button>
@@ -141,7 +141,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-xs text-[#9CA3AF]">
           New to PLACEMENT AI?{" "}
-          <Link to="/register" className="text-[#C8FF32] font-semibold hover:underline">
+          <Link to="/register" className="text-[#F6A33B] font-semibold hover:underline">
             Create an account
           </Link>
         </p>

@@ -78,7 +78,7 @@ export default function QuestionBankPage() {
             type="button"
             onClick={() => setOnlyBookmarked((v) => !v)}
             className={`btn-secondary text-xs px-3.5 py-2.5 ${
-              onlyBookmarked ? "border-[#C8FF32] text-[#C8FF32]" : ""
+              onlyBookmarked ? "border-[#F6A33B] text-[#F6A33B]" : ""
             }`}
           >
             <Bookmark className="w-3.5 h-3.5" />
@@ -97,7 +97,7 @@ export default function QuestionBankPage() {
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#C8FF32] text-[#090B0E] font-bold">
+                      <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F6A33B] text-[#16191E] font-bold">
                         {q.category}
                       </span>
                       <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/[0.04] text-[#9CA3AF]">
@@ -108,7 +108,7 @@ export default function QuestionBankPage() {
                       </span>
                       {q.is_ai_generated && (
                         <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-white/[0.04] text-[#9CA3AF]">
-                          <Sparkles className="w-2.5 h-2.5 text-[#C8FF32]" /> AI Practice
+                          <Sparkles className="w-2.5 h-2.5 text-[#F6A33B]" /> AI Practice
                         </span>
                       )}
                     </div>
@@ -116,7 +116,7 @@ export default function QuestionBankPage() {
                       type="button"
                       onClick={() => toggleBookmark(q.id)}
                       className={`p-1.5 rounded-lg transition-colors ${
-                        q.bookmarked ? "text-[#C8FF32]" : "text-[#9CA3AF] hover:text-white"
+                        q.bookmarked ? "text-[#F6A33B]" : "text-[#9CA3AF] hover:text-white"
                       }`}
                     >
                       <Bookmark className={`w-4 h-4 ${q.bookmarked ? "fill-current" : ""}`} />
@@ -139,7 +139,7 @@ export default function QuestionBankPage() {
                   <button
                     type="button"
                     onClick={() => setRevealed((p) => ({ ...p, [q.id]: !p[q.id] }))}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C8FF32] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#F6A33B] hover:underline"
                   >
                     {isOpen ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     {isOpen ? "Hide Sample Answer" : "Reveal Model Answer"}

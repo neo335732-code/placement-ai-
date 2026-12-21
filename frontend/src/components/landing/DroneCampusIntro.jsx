@@ -151,7 +151,7 @@ export default function DroneCampusIntro({ onEntered }) {
     const isMobile = width < 768;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#090b0e");
+    scene.background = new THREE.Color("#16191E");
     scene.fog = new THREE.FogExp2("#0b0e14", 0.0082);
 
     const camera = new THREE.PerspectiveCamera(isMobile ? 58 : 48, width / height, 0.2, 420);
@@ -172,7 +172,7 @@ export default function DroneCampusIntro({ onEntered }) {
     // ------------------------------------------------------------------
     // SKY, SUNLIGHT & ATMOSPHERE
     // ------------------------------------------------------------------
-    const hemi = new THREE.HemisphereLight(0xdad4ff, 0x090b0e, 1.05);
+    const hemi = new THREE.HemisphereLight(0xdad4ff, 0x16191e, 1.05);
     scene.add(hemi);
 
     const sunLight = new THREE.DirectionalLight(0xeaffb0, 1.95);
@@ -224,7 +224,7 @@ export default function DroneCampusIntro({ onEntered }) {
     scene.add(road);
 
     // Glowing Lime Lane Strips & Curb Guides
-    const curbMat = new THREE.MeshBasicMaterial({ color: 0xc8ff32, transparent: true, opacity: 0.82 });
+    const curbMat = new THREE.MeshBasicMaterial({ color: 0xf6a33b, transparent: true, opacity: 0.82 });
     for (const side of [-1, 1]) {
       const curb = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 98), curbMat);
       curb.position.set(side * 6.8, 0.19, 44);
@@ -326,7 +326,7 @@ export default function DroneCampusIntro({ onEntered }) {
     lobbyBackWall.position.set(0, 5.4, -15.6);
     scene.add(lobbyFloor, lobbyRoof, lobbyBackWall);
 
-    const pillarGlowMat = new THREE.MeshBasicMaterial({ color: 0xc8ff32 });
+    const pillarGlowMat = new THREE.MeshBasicMaterial({ color: 0xf6a33b });
     const lobbyLight = new THREE.PointLight(0x9d8cff, 3.6, 28);
     lobbyLight.position.set(0, 7.2, -4);
     scene.add(lobbyLight);
@@ -532,7 +532,7 @@ export default function DroneCampusIntro({ onEntered }) {
         initial={{ opacity: 1 }}
         animate={{ opacity: exiting ? 0 : 1, scale: exiting ? 1.03 : 1 }}
         transition={{ duration: 0.42, ease: "easeInOut" }}
-        className="fixed inset-0 z-50 bg-[#090B0E] overflow-hidden select-none"
+        className="fixed inset-0 z-50 bg-[#16191E] overflow-hidden select-none"
       >
         {/* Fullscreen Three.js Drone Environment */}
         <div ref={mountRef} className="absolute inset-0 w-full h-full" />
@@ -548,7 +548,7 @@ export default function DroneCampusIntro({ onEntered }) {
 
         {/* Top Cinematic Telemetry Bar */}
         <div className="relative z-10 flex items-center justify-between px-4 sm:px-8 pt-5 gap-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#11151B]/90 backdrop-blur-md border border-[#C8FF32]/35 text-[11px] font-mono tracking-wider text-[#C8FF32] font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E2229]/90 backdrop-blur-md border border-[#F6A33B]/35 text-[11px] font-mono tracking-wider text-[#F6A33B] font-semibold">
             <Compass className="w-3.5 h-3.5 animate-pulse" />
             <span>{activeScene.caption}</span>
           </div>
@@ -556,10 +556,10 @@ export default function DroneCampusIntro({ onEntered }) {
           <button
             type="button"
             onClick={finishIntro}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#11151B]/90 hover:bg-[#C8FF32] hover:text-[#090B0E] backdrop-blur-md border border-white/15 hover:border-[#C8FF32] text-xs font-semibold text-white transition-all cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1E2229]/90 hover:bg-[#F6A33B] hover:text-[#16191E] backdrop-blur-md border border-white/15 hover:border-[#F6A33B] text-xs font-semibold text-white transition-all cursor-pointer group"
           >
             <span>Skip Intro</span>
-            <FastForward className="w-3.5 h-3.5 text-[#C8FF32] group-hover:text-[#090B0E]" />
+            <FastForward className="w-3.5 h-3.5 text-[#F6A33B] group-hover:text-[#16191E]" />
           </button>
         </div>
 
@@ -573,12 +573,12 @@ export default function DroneCampusIntro({ onEntered }) {
               transition={{ duration: 0.65, ease: "easeOut" }}
               className="relative z-10 flex flex-col items-center justify-center min-h-[76vh] px-4 text-center"
             >
-              <div className="max-w-2xl w-full rounded-3xl bg-[#11141A]/90 backdrop-blur-2xl border border-[#C8FF32]/35 p-7 sm:p-11 shadow-glow space-y-5">
+              <div className="max-w-2xl w-full rounded-3xl bg-[#1E2229]/90 backdrop-blur-2xl border border-[#F6A33B]/35 p-7 sm:p-11 shadow-glow space-y-5">
                 <motion.p
                   initial={{ opacity: 0, letterSpacing: "0.2em" }}
                   animate={{ opacity: 1, letterSpacing: "0.38em" }}
                   transition={{ duration: 0.5, delay: 0.1 }}
-                  className="text-xs sm:text-sm font-bold uppercase text-[#C8FF32]"
+                  className="text-xs sm:text-sm font-bold uppercase text-[#F6A33B]"
                 >
                   WELCOME TO
                 </motion.p>
@@ -632,7 +632,7 @@ export default function DroneCampusIntro({ onEntered }) {
 
         {/* Bottom Scene Navigation Pills */}
         <div className="fixed bottom-5 inset-x-0 z-10 flex justify-center px-4">
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-[#11151B]/90 backdrop-blur-xl border border-white/10 shadow-lg">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-[#1E2229]/90 backdrop-blur-xl border border-white/10 shadow-lg">
             {SCENES.map((sc, idx) => {
               const active = idx === sceneIdx;
               return (
@@ -642,11 +642,11 @@ export default function DroneCampusIntro({ onEntered }) {
                   onClick={() => jumpToScene(idx)}
                   className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
                     active
-                      ? "bg-[#C8FF32] text-[#090B0E] border border-[#C8FF32]"
+                      ? "bg-[#F6A33B] text-[#16191E] border border-[#F6A33B]"
                       : "text-[#9CA3AF] hover:text-white border border-transparent"
                   }`}
                 >
-                  <span className={`font-mono mr-1 ${active ? "text-[#090B0E]" : "text-[#C8FF32]"}`}>0{idx + 1}</span>
+                  <span className={`font-mono mr-1 ${active ? "text-[#16191E]" : "text-[#F6A33B]"}`}>0{idx + 1}</span>
                   {sc.label}
                 </button>
               );

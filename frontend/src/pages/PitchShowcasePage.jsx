@@ -173,13 +173,13 @@ export default function PitchShowcasePage() {
   const c = CONTENT[lang];
 
   return (
-    <div className="min-h-screen bg-[#090B0E] text-white relative overflow-hidden">
+    <div className="min-h-screen bg-[#16191E] text-white relative overflow-hidden">
       <div className="fixed inset-0 cyber-grid opacity-75 pointer-events-none" />
-      <div className="fixed -top-44 left-1/4 w-[520px] h-[520px] bg-[#C8FF32]/8 rounded-full blur-[150px] pointer-events-none" />
+      <div className="fixed -top-44 left-1/4 w-[520px] h-[520px] bg-[#F6A33B]/8 rounded-full blur-[150px] pointer-events-none" />
       <div className="fixed bottom-0 right-1/4 w-[500px] h-[500px] bg-[#9D8CFF]/10 rounded-full blur-[150px] pointer-events-none" />
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#090B0E]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#16191E]/85 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <Link to="/">
             <BrandLogo />
@@ -189,14 +189,14 @@ export default function PitchShowcasePage() {
             <button
               type="button"
               onClick={() => setLang((l) => (l === "tanglish" ? "en" : "tanglish"))}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C8FF32]/15 border border-[#C8FF32]/40 text-xs sm:text-sm font-bold text-[#C8FF32] hover:bg-[#C8FF32] hover:text-[#090B0E] transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#F6A33B]/15 border border-[#F6A33B]/40 text-xs sm:text-sm font-bold text-[#F6A33B] hover:bg-[#F6A33B] hover:text-[#16191E] transition-all"
             >
               <Languages className="w-4 h-4" />
               {c.toggleLabel}
             </button>
 
             <Link to="/interview/live" className="btn-secondary text-xs sm:text-sm px-4 py-2">
-              <Mic className="w-4 h-4 text-[#C8FF32]" />
+              <Mic className="w-4 h-4 text-[#F6A33B]" />
               Live Human Studio
             </Link>
 
@@ -217,7 +217,7 @@ export default function PitchShowcasePage() {
           transition={{ duration: 0.3 }}
           className="text-center space-y-4 max-w-3xl mx-auto"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#121710] border border-[#C8FF32]/30 text-xs font-mono font-bold text-[#C8FF32]">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2A2219] border border-[#F6A33B]/30 text-xs font-mono font-bold text-[#F6A33B]">
             <Sparkles className="w-3.5 h-3.5" />
             {c.badge}
           </span>
@@ -236,7 +236,7 @@ export default function PitchShowcasePage() {
             </h2>
             <div className="space-y-4">
               {c.probPoints.map((pt, i) => (
-                <div key={i} className="rounded-2xl bg-[#0D1016] border border-white/10 p-4">
+                <div key={i} className="rounded-2xl bg-[#1B1F25] border border-white/10 p-4">
                   <p className="text-sm font-bold text-white">{pt.head}</p>
                   <p className="text-xs sm:text-sm text-[#9CA3AF] mt-1 leading-relaxed">{pt.body}</p>
                 </div>
@@ -244,14 +244,14 @@ export default function PitchShowcasePage() {
             </div>
           </div>
 
-          <div className="glass-card rounded-3xl p-6 sm:p-8 border border-[#C8FF32]/35 space-y-5 shadow-glow">
-            <h2 className="text-xl font-bold text-[#C8FF32] flex items-center gap-2.5">
-              <CheckCircle2 className="w-5 h-5 text-[#C8FF32]" />
+          <div className="glass-card rounded-3xl p-6 sm:p-8 border border-[#F6A33B]/35 space-y-5 shadow-glow">
+            <h2 className="text-xl font-bold text-[#F6A33B] flex items-center gap-2.5">
+              <CheckCircle2 className="w-5 h-5 text-[#F6A33B]" />
               {c.solTitle}
             </h2>
             <div className="space-y-4">
               {c.solPoints.map((pt, i) => (
-                <div key={i} className="rounded-2xl bg-[#C8FF32]/8 border border-[#C8FF32]/25 p-4">
+                <div key={i} className="rounded-2xl bg-[#F6A33B]/8 border border-[#F6A33B]/25 p-4">
                   <p className="text-sm font-bold text-white">{pt.head}</p>
                   <p className="text-xs sm:text-sm text-[#9CA3AF] mt-1 leading-relaxed">{pt.body}</p>
                 </div>
@@ -270,7 +270,7 @@ export default function PitchShowcasePage() {
                 <div key={st.num} className="glass-card-hover rounded-2xl p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-2xl font-extrabold font-mono text-gradient-accent">{st.num}</span>
-                    <Icon className="w-5 h-5 text-[#C8FF32]" />
+                    <Icon className="w-5 h-5 text-[#F6A33B]" />
                   </div>
                   <h3 className="text-base font-bold text-white">{st.title}</h3>
                   <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">{st.desc}</p>
@@ -289,14 +289,14 @@ export default function PitchShowcasePage() {
               const Icon = icons[i] || Brain;
               return (
                 <div key={tc.title} className="glass-card-hover rounded-2xl p-6 space-y-3 border border-white/10">
-                  <div className="flex items-center gap-2.5 text-[#C8FF32] font-bold text-base">
+                  <div className="flex items-center gap-2.5 text-[#F6A33B] font-bold text-base">
                     <Icon className="w-5 h-5" />
                     <span className="text-white">{tc.title}</span>
                   </div>
                   <ul className="space-y-2 text-xs sm:text-sm text-[#9CA3AF]">
                     {tc.items.map((it) => (
                       <li key={it} className="flex items-start gap-2">
-                        <span className="text-[#C8FF32] font-bold">•</span>
+                        <span className="text-[#F6A33B] font-bold">•</span>
                         <span>{it}</span>
                       </li>
                     ))}
@@ -310,13 +310,13 @@ export default function PitchShowcasePage() {
         {/* Judge Q&A */}
         <section className="glass-card rounded-3xl p-6 sm:p-8 border border-[#9D8CFF]/35 space-y-5">
           <h2 className="text-xl font-bold text-white flex items-center gap-2.5">
-            <HelpCircle className="w-5 h-5 text-[#C8FF32]" />
+            <HelpCircle className="w-5 h-5 text-[#F6A33B]" />
             {c.qaTitle}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {c.qas.map((qa, idx) => (
-              <div key={idx} className="rounded-2xl bg-[#0D1016] border border-white/10 p-5 space-y-2">
-                <p className="text-sm font-bold text-[#C8FF32]">{qa.q}</p>
+              <div key={idx} className="rounded-2xl bg-[#1B1F25] border border-white/10 p-5 space-y-2">
+                <p className="text-sm font-bold text-[#F6A33B]">{qa.q}</p>
                 <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">{qa.a}</p>
               </div>
             ))}

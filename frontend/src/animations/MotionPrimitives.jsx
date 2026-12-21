@@ -40,9 +40,9 @@ export function GlassStatCard({ label, value, suffix = "", sublabel = "", icon: 
   }, [numeric]);
 
   const glowMap = {
-    blue: "from-[#C8FF32]/25 to-transparent text-[#C8FF32] border-[#C8FF32]/30",
+    blue: "from-[#F6A33B]/25 to-transparent text-[#F6A33B] border-[#F6A33B]/30",
     purple: "from-[#9D8CFF]/28 to-transparent text-[#9D8CFF] border-[#9D8CFF]/35",
-    cyan: "from-[#82F7D8]/24 to-[#9D8CFF]/15 text-[#C8FF32] border-[#C8FF32]/30",
+    cyan: "from-[#82F7D8]/24 to-[#9D8CFF]/15 text-[#F6A33B] border-[#F6A33B]/30",
   };
 
   return (
@@ -65,12 +65,12 @@ export function GlassStatCard({ label, value, suffix = "", sublabel = "", icon: 
           </p>
           <p className="mt-2 text-3xl font-extrabold tracking-tight text-white">
             {typeof value === "number" ? display : value}
-            {suffix && <span className="text-lg font-semibold text-[#C8FF32] ml-0.5">{suffix}</span>}
+            {suffix && <span className="text-lg font-semibold text-[#F6A33B] ml-0.5">{suffix}</span>}
           </p>
           {sublabel && <p className="mt-1 text-xs text-[#9CA3AF]">{sublabel}</p>}
         </div>
         {Icon && (
-          <div className="p-2.5 rounded-xl bg-[#C8FF32]/12 border border-[#C8FF32]/30 text-[#C8FF32] group-hover:bg-[#C8FF32] group-hover:text-[#090B0E] transition-colors duration-200">
+          <div className="p-2.5 rounded-xl bg-[#F6A33B]/12 border border-[#F6A33B]/30 text-[#F6A33B] group-hover:bg-[#F6A33B] group-hover:text-[#16191E] transition-colors duration-200">
             <Icon className="w-5 h-5" />
           </div>
         )}

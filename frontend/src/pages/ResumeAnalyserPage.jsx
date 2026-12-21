@@ -184,7 +184,7 @@ export default function ResumeAnalyserPage() {
 
         {/* Upload Dropzone + Saved Resumes */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 glass-card-hover rounded-2xl p-6 border-dashed border-2 border-[#C8FF32]/35 flex flex-col items-center justify-center text-center min-h-[200px] gap-3">
+          <div className="lg:col-span-5 glass-card-hover rounded-2xl p-6 border-dashed border-2 border-[#F6A33B]/35 flex flex-col items-center justify-center text-center min-h-[200px] gap-3">
             <label className="cursor-pointer flex flex-col items-center">
               <input
                 type="file"
@@ -193,7 +193,7 @@ export default function ResumeAnalyserPage() {
                 className="hidden"
                 disabled={uploading}
               />
-              <div className="w-14 h-14 rounded-2xl bg-[#C8FF32]/15 border border-[#C8FF32]/30 flex items-center justify-center text-[#C8FF32] mb-3">
+              <div className="w-14 h-14 rounded-2xl bg-[#F6A33B]/15 border border-[#F6A33B]/30 flex items-center justify-center text-[#F6A33B] mb-3">
                 {uploading ? (
                   <Loader2 className="w-7 h-7 animate-spin" />
                 ) : (
@@ -212,7 +212,7 @@ export default function ResumeAnalyserPage() {
               type="button"
               onClick={handleLoadSampleResume}
               disabled={uploading}
-              className="btn-secondary text-xs px-3.5 py-2 border-[#C8FF32]/35 text-[#C8FF32]"
+              className="btn-secondary text-xs px-3.5 py-2 border-[#F6A33B]/35 text-[#F6A33B]"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Load Sample Judge Resume (.docx)
@@ -235,17 +235,17 @@ export default function ResumeAnalyserPage() {
                     onClick={() => selectResume(r)}
                     className={`flex items-center justify-between p-3.5 rounded-xl border cursor-pointer transition-all ${
                       selected?.id === r.id
-                        ? "bg-[#C8FF32]/15 border-[#C8FF32]/45"
+                        ? "bg-[#F6A33B]/15 border-[#F6A33B]/45"
                         : "bg-white/[0.04] border-white/10 hover:border-white/15"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <FileText className="w-5 h-5 text-[#C8FF32] shrink-0" />
+                      <FileText className="w-5 h-5 text-[#F6A33B] shrink-0" />
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-white truncate">{r.filename}</p>
                         <p className="text-xs text-[#9CA3AF]">
                           {r.file_type.toUpperCase()} · {Math.round(r.file_size / 1024)} KB · AI:{" "}
-                          <span className="text-[#C8FF32]">{r.ai_analysis?.ai_status || "parsed"}</span>
+                          <span className="text-[#F6A33B]">{r.ai_analysis?.ai_status || "parsed"}</span>
                         </p>
                       </div>
                     </div>
@@ -278,7 +278,7 @@ export default function ResumeAnalyserPage() {
                   disabled={saving}
                   className="btn-secondary text-xs px-3.5 py-2"
                 >
-                  <Save className="w-3.5 h-3.5 text-[#C8FF32]" />
+                  <Save className="w-3.5 h-3.5 text-[#F6A33B]" />
                   {saving ? "Saving..." : "Save Edits"}
                 </button>
               </div>
@@ -356,7 +356,7 @@ export default function ResumeAnalyserPage() {
                         projects: [...(editData.projects || []), { name: "New Project", tech_stack: [], summary: "" }],
                       })
                     }
-                    className="inline-flex items-center gap-1 text-xs text-[#C8FF32] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs text-[#F6A33B] hover:underline"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Project
                   </button>
@@ -392,11 +392,11 @@ export default function ResumeAnalyserPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Brain className="w-5 h-5 text-[#C8FF32]" />
+                    <Brain className="w-5 h-5 text-[#F6A33B]" />
                     AI Resume Intelligence
                   </h3>
                   <p className="text-xs text-[#9CA3AF]">
-                    Status: <span className="text-[#C8FF32]">{ai.ai_status || "not_run"}</span>
+                    Status: <span className="text-[#F6A33B]">{ai.ai_status || "not_run"}</span>
                   </p>
                 </div>
                 <div className="flex gap-2">
@@ -406,7 +406,7 @@ export default function ResumeAnalyserPage() {
                     disabled={analyzing}
                     className="btn-secondary text-xs"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#C8FF32]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#F6A33B]" />
                     {analyzing ? "Analyzing..." : "Run AI Analysis"}
                   </button>
                   <button
@@ -432,24 +432,24 @@ export default function ResumeAnalyserPage() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 rounded-xl bg-[#C8FF32]/10 border border-[#C8FF32]/25">
+                  <div className="flex items-center justify-between p-4 rounded-xl bg-[#F6A33B]/10 border border-[#F6A33B]/25">
                     <div>
                       <p className="text-xs text-[#9CA3AF]">ATS & Placement Readiness</p>
                       <p className="text-sm text-white mt-0.5">{ai.summary}</p>
                     </div>
-                    <span className="text-2xl font-extrabold text-[#C8FF32] shrink-0 ml-4">
+                    <span className="text-2xl font-extrabold text-[#F6A33B] shrink-0 ml-4">
                       {Math.round(ai.ats_readiness_score || 0)}%
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="rounded-xl bg-white/[0.04] p-3.5 border border-white/10">
-                      <p className="text-xs font-semibold text-[#C8FF32] mb-2">Recommended Roles</p>
+                      <p className="text-xs font-semibold text-[#F6A33B] mb-2">Recommended Roles</p>
                       <div className="flex flex-wrap gap-1.5">
                         {(ai.recommended_roles || []).map((r) => (
                           <span
                             key={r}
-                            className="text-xs px-2.5 py-1 rounded-full bg-[#C8FF32]/15 text-white border border-[#C8FF32]/25"
+                            className="text-xs px-2.5 py-1 rounded-full bg-[#F6A33B]/15 text-white border border-[#F6A33B]/25"
                           >
                             {r}
                           </span>

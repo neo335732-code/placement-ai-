@@ -26,7 +26,7 @@ function ProtectedRoute({ children, allowedRoles }) {
   const { user, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#090B0E] flex items-center justify-center text-sm font-semibold text-[#C8FF32]">
+      <div className="min-h-screen bg-[#16191E] flex items-center justify-center text-sm font-semibold text-[#F6A33B]">
         Initializing PLACEMENT AI...
       </div>
     );

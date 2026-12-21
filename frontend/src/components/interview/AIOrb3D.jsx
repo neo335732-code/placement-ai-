@@ -35,8 +35,8 @@ export default function AIOrb3D({
     const coreGeo = new THREE.IcosahedronGeometry(0.95, 5);
     const basePositions = new Float32Array(coreGeo.attributes.position.array);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#11141A"),
-      emissive: new THREE.Color("#7DB80E"),
+      color: new THREE.Color("#1E2229"),
+      emissive: new THREE.Color("#EC8A22"),
       emissiveIntensity: 1.15,
       roughness: 0.16,
       metalness: 0.82,
@@ -47,7 +47,7 @@ export default function AIOrb3D({
     // 2. Outer geometric neural wireframe lattice
     const cageGeo = new THREE.IcosahedronGeometry(1.32, 2);
     const cageMat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color("#C8FF32"),
+      color: new THREE.Color("#F6A33B"),
       wireframe: true,
       transparent: true,
       opacity: 0.28,
@@ -57,7 +57,7 @@ export default function AIOrb3D({
 
     // 3. Holographic Gyroscopic Orbital Rings
     const ringConfigs = [
-      { radius: 1.65, tube: 0.016, color: "#C8FF32", rx: 1.1, ry: 0.4, speed: 0.012 },
+      { radius: 1.65, tube: 0.016, color: "#F6A33B", rx: 1.1, ry: 0.4, speed: 0.012 },
       { radius: 1.88, tube: 0.013, color: "#9D8CFF", rx: -0.9, ry: 0.8, speed: -0.009 },
       { radius: 2.08, tube: 0.011, color: "#82F7D8", rx: 0.45, ry: -1.1, speed: 0.007 },
     ];
@@ -79,7 +79,7 @@ export default function AIOrb3D({
     const particleCount = 1350;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
-    const cGold = new THREE.Color("#C8FF32");
+    const cGold = new THREE.Color("#F6A33B");
     const cAmber = new THREE.Color("#9D8CFF");
     const cSolar = new THREE.Color("#FFFFFF");
 
@@ -194,17 +194,17 @@ export default function AIOrb3D({
       cageMesh.scale.setScalar(1 + amp * 0.15 + Math.sin(t * 2.2) * 0.02);
 
       if (curState === "listening") {
-        coreMat.emissive.set("#C8FF32");
+        coreMat.emissive.set("#F6A33B");
         cageMat.color.set("#82F7D8");
       } else if (curState === "thinking") {
         coreMat.emissive.set("#9D8CFF");
-        cageMat.color.set("#C8FF32");
+        cageMat.color.set("#F6A33B");
       } else if (curState === "speaking") {
-        coreMat.emissive.set("#B8FF2E");
+        coreMat.emissive.set("#FBBF5B");
         cageMat.color.set("#9D8CFF");
       } else {
-        coreMat.emissive.set("#7DB80E");
-        cageMat.color.set("#C8FF32");
+        coreMat.emissive.set("#EC8A22");
+        cageMat.color.set("#F6A33B");
       }
 
       renderer.render(scene, camera);

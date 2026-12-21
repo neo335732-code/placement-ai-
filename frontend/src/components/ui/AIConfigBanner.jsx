@@ -28,8 +28,8 @@ export default function AIConfigBanner() {
 
   if (isStaticNetlify) {
     return (
-      <div className="mb-6 rounded-2xl border border-[#C8FF32]/40 bg-[#C8FF32] px-5 py-3.5 text-xs text-[#090B0E] shadow-glow">
-        <strong className="font-extrabold">Static Netlify Hosting Mode:</strong> Drone Campus Intro, Interactive Human Interview Simulation (<code className="px-1.5 py-0.5 rounded bg-[#090B0E] text-[#C8FF32]">Vikram Menon</code> + Voice + Camera Body Language CV), Demo Reports, and Role/Company Previews run directly in your browser. Deploy the Python backend on Render and set <code className="px-1.5 py-0.5 rounded bg-[#090B0E] text-[#C8FF32]">VITE_API_BASE_URL</code> for server PostgreSQL storage, PDF/DOCX resume AI parsing &amp; sandboxed coding.
+      <div className="mb-6 rounded-2xl border border-[#F6A33B]/40 bg-[#F6A33B] px-5 py-3.5 text-xs text-[#16191E] shadow-glow">
+        <strong className="font-extrabold">Static Netlify Hosting Mode:</strong> Drone Campus Intro, Interactive Human Interview Simulation (<code className="px-1.5 py-0.5 rounded bg-[#16191E] text-[#F6A33B]">Vikram Menon</code> + Voice + Camera Body Language CV), Demo Reports, and Role/Company Previews run directly in your browser. Deploy the Python backend on Render and set <code className="px-1.5 py-0.5 rounded bg-[#16191E] text-[#F6A33B]">VITE_API_BASE_URL</code> for server PostgreSQL storage, PDF/DOCX resume AI parsing &amp; sandboxed coding.
       </div>
     );
   }
@@ -37,16 +37,16 @@ export default function AIConfigBanner() {
   if (isConfigured && !open) return null;
 
   return (
-    <div className="mb-6 rounded-2xl border border-[#C8FF32]/30 bg-[#12161E]/95 px-5 py-4 text-white shadow-lg">
+    <div className="mb-6 rounded-2xl border border-[#F6A33B]/30 bg-[#12161E]/95 px-5 py-4 text-white shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-[#C8FF32] shrink-0 mt-0.5" />
+          <AlertTriangle className="w-5 h-5 text-[#F6A33B] shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-semibold text-white">
               Live LLM API Credentials Required for AI Generation
             </p>
             <p className="text-xs text-[#9CA3AF] mt-0.5">
-              Set <code className="text-[#C8FF32]">GEMINI_API_KEY</code> or{" "}
+              Set <code className="text-[#F6A33B]">GEMINI_API_KEY</code> or{" "}
               <code className="text-[#9D8CFF]">OPENAI_API_KEY</code> in{" "}
               <code className="text-white/90">.env</code>, or attach a session key for this browser tab (never fabricated).
             </p>
@@ -57,7 +57,7 @@ export default function AIConfigBanner() {
           onClick={() => setOpen((v) => !v)}
           className="btn-primary text-xs px-3.5 py-2"
         >
-          <KeyRound className="w-3.5 h-3.5 text-[#090B0E]" />
+          <KeyRound className="w-3.5 h-3.5 text-[#16191E]" />
           {open ? "Close Key Drawer" : "Configure Session AI Key"}
         </button>
       </div>
